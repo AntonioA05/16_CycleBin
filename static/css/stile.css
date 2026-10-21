@@ -1,0 +1,297 @@
+/* =========================================================================
+   STILE DELL'APP
+   Ordine delle sezioni: dal più generale al più specifico.
+     1. Token        → colori e valori usati ovunque
+     2. Struttura    → contenitore della pagina e barra in basso (tutte le pagine)
+     3. Componenti   → pezzi riusati in più pagine (avatar, pulsante tondo, card missione…)
+     4. Home         → ciò che esiste solo nella Home
+   Le pagine nuove (Foto, Profilo…) avranno una loro sezione in fondo.
+   ========================================================================= */
+
+
+/* =========================================================
+   1. TOKEN
+   ========================================================= */
+:root {
+  /* Colori principali, presi dal frame Figma */
+  --sfondo:         #f2fdf5;
+  --verde:          #4ca154;
+  --verde-scuro:    #3c7e44;
+  --testo:          #306339;
+  --testo-tenue:    #6d8171;
+  --grigio-icona:   #9da3ae;
+  --bordo:          #e2ede5;
+  --bianco:         #ffffff;
+
+  /* Colori secondari della mappa */
+  --base-tappa:         #c8dccd;   /* "base" sotto i cerchi verdi */
+  --base-tappa-spenta:  #d6e2d9;   /* "base" sotto i cerchi bloccati */
+  --puntino:            #a9dcb3;
+  --puntino-spento:     #d4e8d9;
+
+  /* Diciamo a Bootstrap di usare i nostri valori */
+  --bs-body-font-family: "Inter", system-ui, sans-serif;
+  --bs-body-bg: var(--sfondo);
+  --bs-body-color: var(--testo);
+}
+
+/* Colori delle categorie: ogni classe "cat-..." imposta le sue variabili */
+.cat-carta           { --cat: #4e80ee; --cat-scuro: #3662e3; }
+.cat-plastica        { --cat: #e1b53e; --cat-scuro: #c18d30; }
+.cat-vetro           { --cat: #4ca154; --cat-scuro: #3c7e44; }
+.cat-organico        { --cat: #a17b58; --cat-scuro: #765131; }
+.cat-indifferenziato { --cat: #677389; --cat-scuro: #4d5562; }
+
+
+/* =========================================================
+   2. STRUTTURA COMUNE (tutte le pagine)
+   ========================================================= */
+
+/* Contenitore del contenuto */
+.pagina {
+  max-width: 480px;          /* su PC non si allarga oltre la larghezza di un telefono */
+  margin: 0 auto;            /* centrata nello schermo */
+  padding: 0 24px 110px;     /* sopra 0 | lati 24px | sotto 110px per la barra */
+}
+
+/* Barra in basso */
+.barra-basso {
+  display: flex;                        /* le 3 schede in fila */
+  background: var(--bianco);
+  border-top: 1px solid var(--bordo);   /* linea sottile sopra la barra */
+  max-width: 480px;                     /* su PC non più larga della colonna */
+  margin: 0 auto;                       /* centrata */
+}
+
+.scheda {
+  flex: 1;                              /* ogni scheda prende 1/3 della larghezza */
+  display: flex;
+  flex-direction: column;               /* icona SOPRA il testo */
+  align-items: center;                  /* tutto centrato in orizzontale */
+  gap: 2px;                             /* spazio tra icona e testo */
+  padding: 12px 0 16px;                 /* spazio interno: sopra | lati | sotto */
+  color: var(--grigio-icona);
+  text-decoration: none;                /* toglie la sottolineatura dei link */
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.scheda i {
+  font-size: 21px;                      /* l'icona più grande del testo */
+  line-height: 1;                       /* toglie lo spazio vuoto sopra e sotto l'icona */
+}
+
+.scheda.attiva {
+  color: var(--verde);
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   3. COMPONENTI COMUNI (usati in più pagine)
+   ========================================================= */
+
+/* Titolo di una sezione ("Il giardino del riciclo", "I tuoi badge"…) */
+.titolo-sezione {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+/* Foto profilo tonda */
+.avatar {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;            /* non si restringe mai */
+  border-radius: 50%;        /* tondo */
+  object-fit: cover;         /* riempie il cerchio senza deformare la foto */
+  border: 3px solid var(--bianco);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .15);
+}
+
+/* Pulsante tondo bianco con un'icona (campanella, aiuto, impostazioni) */
+.pulsante-tondo {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 1px solid var(--bordo);
+  border-radius: 50%;
+  background: var(--bianco);
+  color: var(--testo);       /* colore dell'icona */
+  font-size: 20px;           /* dimensione dell'icona */
+  box-shadow: 0 2px 8px rgba(48, 99, 57, .08);
+}
+
+/* Card verde della missione (Home e Foto) */
+.card-missione {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 20px;                          /* angoli arrotondati */
+  background: var(--verde);
+  color: var(--bianco);                         /* tutto il testo bianco, icona compresa */
+  text-decoration: none;                        /* via la sottolineatura del link */
+  box-shadow: 0 10px 20px rgba(76, 161, 84, .25);   /* ombra verde morbida sotto */
+}
+
+.card-missione .icona-box {                     /* riquadro scuro con il bersaglio */
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;                      /* centra in orizzontale */
+  align-items: center;                          /* centra in verticale */
+  border-radius: 12px;
+  background: var(--verde-scuro);
+  font-size: 22px;                              /* dimensione del bersaglio */
+}
+
+.card-missione .testo-missione {
+  flex: 1;                                      /* spinge il contatore a destra */
+}
+.card-missione .etichetta {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;                    /* MAIUSCOLO solo nell'aspetto */
+  opacity: .9;
+}
+.card-missione .titolo-missione {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.card-missione .contatore {                     /* contatore 0/3 */
+  display: flex;
+  flex-direction: column;                       /* "0/3" sopra "oggi" */
+  align-items: center;                          /* in colonna: centra in ORIZZONTALE */
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: var(--verde-scuro);
+  line-height: 1.1;                             /* righe vicine */
+}
+.card-missione .contatore strong { font-size: 15px; }
+.card-missione .contatore small  { font-size: 9px; opacity: .85; }
+
+
+/* =========================================================
+   4. HOME
+   ========================================================= */
+
+/* ---- Intestazione: avatar, saluto, campanella ---- */
+.intestazione {
+  display: flex;
+  align-items: center;       /* centrati in verticale */
+  gap: 12px;                 /* spazio tra avatar, testo e campanella */
+  padding-top: 48px;         /* spazio in alto per la barra di stato del telefono */
+}
+
+.saluto {
+  flex: 1;                   /* prende lo spazio avanzato e spinge la campanella a destra */
+}
+.saluto h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+.saluto p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--verde-scuro);
+}
+
+/* ---- Mappa: la "bacheca" su cui si posizionano tappe e puntini ---- */
+.mappa-tappe {
+  position: relative;
+  height: calc(82px * (var(--numero-tappe) - 1) + 96px);   /* 82·(n − 1) + 96 */
+  margin-top: 24px;
+
+  /* Sfondo decorativo: una "mattonella" alta 4 tappe (4 × 82 = 328 px) che si ripete verso il basso */
+  background-image: url("../img/sfondo-mappa.svg");
+  background-size: 100% 328px;
+  background-repeat: repeat-y;
+}
+
+/* ---- Tappa: la "puntina", posizionata con left e top ---- */
+.tappa {
+  position: absolute;
+  transform: translateX(-50%);   /* left indica il CENTRO della tappa */
+  display: flex;
+  flex-direction: column;        /* cerchio sopra il nome */
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.tappa .cerchio {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  justify-content: center;
+  align-items: center;           /* numero al centro del cerchio */
+  border-radius: 50%;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.tappa .nome {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--testo);
+}
+
+/* Stato: completata */
+.tappa.completata .cerchio {
+  background: var(--verde);
+  color: var(--bianco);
+  box-shadow: 0 6px 0 var(--base-tappa);   /* base sotto il cerchio: effetto bottone */
+}
+
+/* Stato: attuale (la prossima da giocare) */
+.tappa.attuale .cerchio {
+  background: var(--verde);
+  color: var(--bianco);
+  font-size: 28px;               /* numero più grande */
+  border: 4px solid var(--bianco);
+  box-shadow: 0 6px 0 var(--base-tappa);
+}
+
+/* Stato: bloccata */
+.tappa.bloccata .cerchio {
+  background: var(--bianco);
+  color: var(--grigio-icona);
+  box-shadow: 0 6px 0 var(--base-tappa-spenta);
+}
+.tappa.bloccata .nome {
+  color: var(--testo-tenue);
+}
+
+/* ---- Puntini del percorso ---- */
+.puntino {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--puntino);
+  transform: translate(-50%, -50%);   /* il CENTRO del puntino sta sulla coordinata */
+}
+.puntino.spento {
+  background: var(--puntino-spento);  /* tratto verso una tappa bloccata */
+}
+
+/* ---- Invito accanto alla tappa attuale ---- */
+.invito {
+  position: absolute;
+  display: flex;
+  flex-direction: column;             /* "Inizia qui" sopra la descrizione */
+  font-size: 11px;
+  line-height: 1.5;
+  text-decoration: none;
+}
+.invito strong {
+  text-transform: uppercase;
+  color: var(--testo);
+}
+.invito span {
+  color: var(--testo-tenue);
+}

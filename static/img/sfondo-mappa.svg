@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 328" preserveAspectRatio="xMidYMin meet">
+  <!--
+    Sfondo della mappa delle tappe: una "mattonella" che si ripete verso il basso.
+    Alta 328 = 4 tappe x 82 px, cioè un giro completo dello zig-zag.
+    Le decorazioni stanno solo nelle due fasce laterali (x < 60 e x > 300),
+    che restano sempre libere dalle tappe.
+  -->
+
+  <!-- ===== Fascia destra ===== -->
+
+  <!-- Albero grande in alto a destra -->
+  <ellipse cx="326" cy="92" rx="26" ry="6" fill="#dff5e5"/>
+  <rect x="323.5" y="58" width="5" height="34" rx="2.5" fill="#bde8c9"/>
+  <circle cx="326" cy="44" r="21" fill="#d2f1db"/>
+  <circle cx="318" cy="34" r="14" fill="#c4ecd0"/>
+  <circle cx="335" cy="50" r="9" fill="#c9eed5"/>
+
+  <!-- Cespuglio in basso a destra -->
+  <ellipse cx="332" cy="300" rx="30" ry="6" fill="#dff5e5"/>
+  <circle cx="320" cy="290" r="11" fill="#cdefd7"/>
+  <circle cx="334" cy="284" r="14" fill="#c4ecd0"/>
+  <circle cx="347" cy="292" r="9" fill="#d2f1db"/>
+
+  <!-- Fiorellini -->
+  <circle cx="312" cy="232" r="3" fill="#f6dfa0"/>
+  <circle cx="341" cy="246" r="2.5" fill="#f3c9c9"/>
+  <circle cx="326" cy="258" r="2" fill="#f6dfa0"/>
+
+
+  <!-- ===== Fascia sinistra ===== -->
+
+  <!-- Cespuglio in alto a sinistra -->
+  <ellipse cx="30" cy="150" rx="28" ry="6" fill="#dff5e5"/>
+  <circle cx="18" cy="140" r="10" fill="#d2f1db"/>
+  <circle cx="31" cy="134" r="13" fill="#c4ecd0"/>
+  <circle cx="44" cy="141" r="9" fill="#cdefd7"/>
+
+  <!-- Albero piccolo a sinistra -->
+  <ellipse cx="28" cy="262" rx="22" ry="5" fill="#dff5e5"/>
+  <rect x="25.5" y="236" width="5" height="26" rx="2.5" fill="#bde8c9"/>
+  <circle cx="28" cy="224" r="16" fill="#d2f1db"/>
+  <circle cx="22" cy="216" r="10" fill="#c4ecd0"/>
+
+  <!-- Fiorellini -->
+  <circle cx="16" cy="60" r="3" fill="#f3c9c9"/>
+  <circle cx="40" cy="74" r="2.5" fill="#f6dfa0"/>
+  <circle cx="26" cy="88" r="2" fill="#f3c9c9"/>
+</svg>
