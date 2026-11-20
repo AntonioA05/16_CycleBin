@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block titolo %}Profilo{% endblock %}
+
+{% block contenuto %}
+
+    <!-- Intestazione: titolo e impostazioni -->
+    <header class="intestazione">
+      <h1 class="titolo-pagina">Il tuo profilo</h1>
+
+      <button type="button" class="pulsante-tondo" aria-label="Impostazioni">
+        <i class="bi bi-gear"></i>
+      </button>
+    </header>
+
+    <!-- Card del profilo: avatar, livello, barra degli XP -->
+    <section class="riquadro card-profilo mt-4">
+      <div class="dati-utente">
+        <img src="{{ url_for('static', filename=utente.avatar) }}" alt="Foto profilo" class="avatar grande">
+        <div>
+          <h2 class="nome-utente">{{ utente.nome }}</h2>
+          <p class="livello">Livello {{ utente.livello }} &middot; {{ utente.nome_livello }}</p>
+          <p class="iscritto">Coltivi buone abitudini da {{ utente.iscritto_da }}</p>
+        </div>
+      </div>
+      <!-- Avanzamento verso il livello successivo -->
+      <div class="riga-xp">
+        <strong>{{ utente.xp }} / {{ utente.xp_prossimo_livello }} XP</strong>
+        <span>Livello {{ utente.livello + 1 }}</span>
+      </div>
+      <div class="barra-xp">
+      <div class="riempimento" style="width: {{ percentuale_xp }}%"></div>
+      </div>
+      <p class="messaggio-xp">Ancora {{ xp_mancanti }} XP per il prossimo livello!</p>
+    </section>
+    <!-- Statistiche -->
+    <section class="riquadro statistiche mt-4">
+      <div class="statistica">
+        <div class="numero"><i class="bi bi-fire colore-{{ colore_fiamma }}"></i> {{ utente.giorni_di_fila }}</div>
+        <div class="descrizione">giorni di fila</div>
+      </div>
+      <div class="statistica">
+        <div class="numero"><i class="bi bi-upc-scan colore-verde"></i> {{ utente.oggetti_riconosciuti }}</div>
+        <div class="descrizione">oggetti riconosciuti</div>
+      </div>
+      <div class="statistica">
+        <div class="numero"><i class="bi bi-check-circle colore-blu"></i> {{ utente.risposte_corrette }}%</div>
+        <div class="descrizione">risposte corrette</div>
+      </div>
+    </section>
+
+           <!-- Badge: se ne vedono 3, "Vedi tutti" apre gli altri sotto -->
+    <section class="sezione-badge mt-4" id="sezione-badge">
+      <div class="riga-titolo">
+        <h2 class="titolo-sezione">I tuoi badge</h2>
+
+        <!-- Il pulsante serve solo se ci sono più di 3 badge -->
+        {% if badge_ottenuti | length > 3 %}
+          <button type="button" class="link-verde" id="pulsante-badge">
+            <span class="testo-apri">Vedi tutti &middot; {{ badge_ottenuti | length }}</span>
+            <span class="testo-chiudi">Mostra meno</span>
+            <i class="bi bi-chevron-down"></i>
+          </button>
+        {% endif %}
+      </div>
+
+      <div class="lista-badge">
+        {% for badge in badge_ottenuti %}
+          <div class="badge-premio">
+            <div class="badge-icona colore-{{ badge.colore }}"><i class="bi bi-{{ badge.icona }}"></i></div>
+            <div class="badge-nome">{{ badge.nome }}</div>
+            <div class="badge-descrizione">{{ badge.descrizione }}</div>
+          </div>
+        {% else %}
+          <p class="nessun-badge">Non hai ancora badge: scansiona il tuo primo oggetto per sbloccarne uno!</p>
+        {% endfor %}
+      </div>
+    </section>
+{% endblock %}
+
+{% block script %}
+  <script src="{{ url_for('static', filename='js/profilo.js') }}"></script>
+{% endblock %}
