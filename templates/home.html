@@ -1,34 +1,16 @@
-<!DOCTYPE html>
-<html lang="it">
-<head>
- <meta charset="utf-8">  <!--serve a mostrare correttamente i caratteri speciali es accenti -->
-  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- adatta lo schermo a quello del dispositivo -->
-  <title>Home</title>
+{% extends "base.html" %}
 
-    <!-- Font Inter da Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+{% block titolo %}Home{% endblock %}
 
-  <!-- Bootstrap e Bootstrap Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
+{% block contenuto %}
 
-  <!-- collegamento al css -->
-  <link href="../static/css/stile.css" rel="stylesheet">
-
-</head>
-<body>
-<body>
-  <main class="pagina">
- 
   <!-- Intestazione -->
   <header class="intestazione">
-    <img src="../static/img/avatar/predefinito.png" alt="Foto profilo" class="avatar">
+    <img src="{{ url_for('static', filename=utente.avatar) }}" alt="Foto profilo" class="avatar">
 
     <div class="saluto">
-      <h1>Ciao, Luca!</h1>
-      <p>Livello 12: Il Giardiniere</p>
+      <h1>Ciao, {{ utente.nome }}!</h1>
+      <p>Livello {{ utente.livello }}: {{ utente.nome_livello }}</p>
     </div>
 
     <button type="button" class="pulsante-tondo" aria-label="Notifiche">
@@ -36,102 +18,45 @@
     </button>
   </header>
 
-  <!-- Missione del giorno -->
-  <a href="foto.html" class="card-missione mt-4">
+  <!-- Missione del giorno (DA FARE: link alla pagina Foto) -->
+  <a href="#" class="card-missione mt-4">
     <div class="icona-box">
       <i class="bi bi-bullseye"></i>
     </div>
 
     <div class="testo-missione">
       <div class="etichetta">Missioni giornaliere</div>
-      <div class="titolo-missione">Scansiona 3 oggetti</div>
+      <div class="titolo-missione">{{ missione.titolo }}</div>
     </div>
 
     <div class="contatore">
-      <strong>0/3</strong>
+      <strong>{{ missione.fatti }}/{{ missione.obiettivo }}</strong>
       <small>oggi</small>
     </div>
   </a>
 
- <!-- Mappa delle tappe -->
-    <section class="sezione-mappa mt-5">
-      <h2 class="titolo-sezione">Il giardino del riciclo</h2>
+    <div class="mappa-tappe" style="--numero-tappe: {{ tappe | length }}">
 
-      <div class="mappa-tappe" style="--numero-tappe: 5">
-        <!-- Puntini del percorso (prima delle tappe, così restano sotto) -->
-        <!-- da 1 a 2 -->
-        <span class="puntino" style="left: 58%; top: 65px"></span>
-        <span class="puntino" style="left: 60%; top: 73px"></span>
-        <span class="puntino" style="left: 62%; top: 81px"></span>
-        <!-- da 2 a 3 -->
-        <span class="puntino" style="left: 62%; top: 147px"></span>
-        <span class="puntino" style="left: 60%; top: 155px"></span>
-        <span class="puntino" style="left: 58%; top: 163px"></span>
-        <!-- da 3 a 4: porta a una tappa bloccata -->
-        <span class="puntino spento" style="left: 42%; top: 229px"></span>
-        <span class="puntino spento" style="left: 40%; top: 237px"></span>
-        <span class="puntino spento" style="left: 38%; top: 245px"></span>
-        <!-- da 4 a 5 -->
-        <span class="puntino spento" style="left: 38%; top: 311px"></span>
-        <span class="puntino spento" style="left: 40%; top: 319px"></span>
-        <span class="puntino spento" style="left: 42%; top: 327px"></span>
+      <!-- Puntini del percorso (prima delle tappe, così restano sotto) -->
+      {% for puntino in puntini %}
+        <span class="puntino {% if puntino.spento %}spento{% endif %}" style="left: {{ puntino.left }}%; top: {{ puntino.top }}px"></span>
+      {% endfor %}
 
-
-        <!-- Tappe -->
-        <a href="tappa-1.html" id="tappa-1" class="tappa completata" style="left: 50%; top: 0px">
-          <span class="cerchio">1</span>
-          <span class="nome">Carta</span>
+      <!-- Tappe (DA FARE: link con url_for verso la pagina della tappa) -->
+      {% for tappa in tappe %}
+        <a {% if tappa.stato != 'bloccata' %}href="#"{% endif %} id="tappa-{{ tappa.numero }}" class="tappa {{ tappa.stato }}" style="left: {{ tappa.left }}%; top: {{ tappa.top }}px">
+          <span class="cerchio">{{ tappa.numero }}</span>
+          <span class="nome">{{ tappa.nome }}</span>
         </a>
 
-        <a href="tappa-2.html" id="tappa-2" class="tappa completata" style="left: 70%; top: 82px">
-          <span class="cerchio">2</span>
-          <span class="nome">Plastica</span>
-        </a>
+        {% if tappa.stato == 'attuale' %}
+          <!-- Invito accanto alla tappa attuale -->
+          <a href="#" class="invito" style="left: {{ tappa.left + 12 }}%; top: {{ tappa.top + 16 }}px">
+            <strong>Inizia qui</strong>
+            <span>{{ tappa.invito }}</span>
+          </a>
+        {% endif %}
+      {% endfor %}
 
-        <a href="tappa-3.html" id="tappa-3" class="tappa attuale" style="left: 50%; top: 164px">
-          <span class="cerchio">3</span>
-          <span class="nome">Vetro</span>
-        </a>
-
-         <!-- Invito accanto alla tappa attuale -->
-        <a href="tappa-3.html" class="invito" style="left: 62%; top: 180px">
-          <strong>Inizia qui</strong>
-          <span>Scopri dove va il vetro</span>
-        </a>
-
-
-        <a id="tappa-4" class="tappa bloccata" style="left: 30%; top: 246px">
-          <span class="cerchio">4</span>
-          <span class="nome">Organico</span>
-        </a>
-
-        <a id="tappa-5" class="tappa bloccata" style="left: 50%; top: 328px">
-          <span class="cerchio">5</span>
-          <span class="nome">Riciclo</span>
-        </a>
-
-      </div>
-    </section>
-
-  </main>
- 
-
-
-  <!-- Barra in basso -->
-  <nav class="barra-basso fixed-bottom">
-    <a href="home.html" class="scheda attiva">
-      <i class="bi bi-house-door"></i>
-      <span>Home</span>
-    </a>
-    <a href="foto.html" class="scheda">
-      <i class="bi bi-camera"></i>
-      <span>Foto</span>
-    </a>
-    <a href="profilo.html" class="scheda">
-      <i class="bi bi-person"></i>
-      <span>Profilo</span>
-    </a>
-  </nav>
-
-</body>
-</html>
+    </div>
+{% endblock %}

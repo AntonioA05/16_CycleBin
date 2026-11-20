@@ -3,9 +3,10 @@
    Ordine delle sezioni: dal più generale al più specifico.
      1. Token        → colori e valori usati ovunque
      2. Struttura    → contenitore della pagina e barra in basso (tutte le pagine)
-     3. Componenti   → pezzi riusati in più pagine (avatar, pulsante tondo, card missione…)
+     3. Componenti   → pezzi riusati in più pagine (intestazione, avatar, pulsante tondo, card missione…)
      4. Home         → ciò che esiste solo nella Home
-   Le pagine nuove (Foto, Profilo…) avranno una loro sezione in fondo.
+     5. Profilo      → ciò che esiste solo nella pagina Profilo
+     6. Foto         → ciò che esiste solo nella pagina Foto
    ========================================================================= */
 
 
@@ -41,6 +42,14 @@
 .cat-vetro           { --cat: #4ca154; --cat-scuro: #3c7e44; }
 .cat-organico        { --cat: #a17b58; --cat-scuro: #765131; }
 .cat-indifferenziato { --cat: #677389; --cat-scuro: #4d5562; }
+
+/* Colori "liberi" (icone delle statistiche, badge): stesso trucco delle categorie */
+.colore-verde   { --colore: #4ca154; --colore-chiaro: #e2fbe8; }
+.colore-giallo  { --colore: #e5a800; --colore-chiaro: #fff6d6; }
+.colore-arancio { --colore: #f08a24; --colore-chiaro: #fff0e0; }
+.colore-rosso   { --colore: #e5484d; --colore-chiaro: #fde8e8; }
+.colore-blu     { --colore: #4e80ee; --colore-chiaro: #e7effe; }
+.colore-viola   { --colore: #8b5cf6; --colore-chiaro: #f1eafe; }
 
 
 /* =========================================================
@@ -90,6 +99,22 @@
 /* =========================================================
    3. COMPONENTI COMUNI (usati in più pagine)
    ========================================================= */
+
+/* Intestazione in cima alla pagina (Home: avatar + saluto + campanella; Profilo: titolo + ingranaggio) */
+.intestazione {
+  display: flex;
+  align-items: center;       /* centrati in verticale */
+  gap: 12px;                 /* spazio tra gli elementi */
+  padding-top: 48px;         /* spazio in alto per la barra di stato del telefono */
+}
+
+/* Titolo grande della pagina ("Il tuo profilo") */
+.titolo-pagina {
+  flex: 1;                   /* prende lo spazio avanzato e spinge il pulsante a destra */
+  margin: 0;                 /* toglie il margine che Bootstrap mette sotto gli h1 */
+  font-size: 26px;
+  font-weight: 800;
+}
 
 /* Titolo di una sezione ("Il giardino del riciclo", "I tuoi badge"…) */
 .titolo-sezione {
@@ -178,14 +203,7 @@
    4. HOME
    ========================================================= */
 
-/* ---- Intestazione: avatar, saluto, campanella ---- */
-.intestazione {
-  display: flex;
-  align-items: center;       /* centrati in verticale */
-  gap: 12px;                 /* spazio tra avatar, testo e campanella */
-  padding-top: 48px;         /* spazio in alto per la barra di stato del telefono */
-}
-
+/* ---- Saluto nell'intestazione ---- */
 .saluto {
   flex: 1;                   /* prende lo spazio avanzato e spinge la campanella a destra */
 }
@@ -208,7 +226,7 @@
 
   /* Sfondo decorativo: una "mattonella" alta 4 tappe (4 × 82 = 328 px) che si ripete verso il basso */
   background-image: url("../img/sfondo-mappa.svg");
-  background-size: 100% 328px;
+  background-size: 100% auto;   /* larga quanto la mappa, altezza in proporzione */ 
   background-repeat: repeat-y;
 }
 
@@ -293,5 +311,205 @@
   color: var(--testo);
 }
 .invito span {
+  color: var(--testo-tenue);
+}
+
+
+
+
+/* =========================================================
+   5. PROFILO
+   ========================================================= */
+
+/* Foto profilo grande: variante di .avatar (sezione 3) */
+.avatar.grande {
+  width: 60px;
+  height: 60px;
+  border: none;              /* senza bordo bianco */
+  box-shadow: none;          /* senza ombra */
+}
+
+/* Riquadro bianco con bordo (card del profilo, statistiche…) */
+.riquadro {
+  background: var(--bianco);
+  border: 1px solid var(--bordo);
+  border-radius: 20px;
+}
+
+/* ---- Card del profilo ---- */
+.card-profilo {
+  padding: 20px;             /* spazio tra il bordo della card e il contenuto */
+
+   /* Decorazione: onda verde chiaro e germoglio in basso */
+  background-image: url("../img/sfondo-card-profilo.svg");
+  background-size: 100% auto;          /* larga quanto la card, altezza in proporzione */
+  background-repeat: no-repeat;        /* una volta sola */
+  background-position: bottom;         /* appoggiata al fondo della card */
+}
+
+.dati-utente {
+  display: flex;
+  align-items: center;       /* foto e testi centrati in verticale */
+  gap: 16px;                 /* spazio tra la foto e i testi */
+}
+
+.nome-utente {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 800;
+}
+.livello {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--verde-scuro);
+}
+.iscritto {
+  margin: 0;
+  font-size: 11px;
+  color: var(--testo-tenue);
+}
+
+/* Riga sopra la barra: XP a sinistra, livello successivo a destra */
+.riga-xp {
+  display: flex;
+  justify-content: space-between;   /* il primo a sinistra, l'ultimo a destra */
+  margin-top: 16px;
+  font-size: 12px;
+}
+.riga-xp span {
+  color: var(--testo-tenue);
+}
+
+/* Barra degli XP: un binario (barra-xp) con dentro la parte piena (riempimento) */
+.barra-xp {
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 8px;
+  background: var(--puntino-spento);
+}
+.barra-xp .riempimento {
+  height: 100%;              /* alta quanto il binario */
+  border-radius: 8px;
+  background: var(--verde);
+}
+
+.messaggio-xp {
+  margin: 8px 0 0;           /* sopra 8px | lati 0 | sotto 0 */
+  font-size: 11px;
+  color: var(--verde-scuro);
+}
+
+/* ---- Statistiche: tre colonne uguali ---- */
+.statistiche {
+  display: flex;             /* le tre statistiche in riga */
+  padding: 12px 8px;         /* sopra e sotto 12px | lati 8px */
+}
+.statistica {
+  flex: 1;                   /* ogni colonna prende 1/3 della larghezza */
+  text-align: center;        /* testi centrati nella colonna */
+}
+.statistica .numero {
+  display: flex;
+  justify-content: center;   /* icona + numero al centro della colonna */
+  align-items: center;       /* icona e numero alla stessa altezza */
+  gap: 6px;                  /* spazio tra icona e numero */
+  font-size: 20px;
+  font-weight: 800;
+}
+.statistica .numero i {
+  font-size: 16px;
+  color: var(--colore);      /* arriva dalla classe colore-... dell'icona */
+}
+.statistica .descrizione {
+  font-size: 11px;
+  color: var(--testo-tenue);
+}
+
+
+/* ---- Sezione dei badge ---- */
+
+/* Riga con il titolo di sezione a sinistra e qualcos'altro a destra */
+.riga-titolo {
+  display: flex;
+  justify-content: space-between;   /* titolo a sinistra, pulsante a destra */
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+/* Pulsante che sembra un link verde piccolo ("Vedi tutti") */
+.link-verde {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;                /* via lo stile di base dei pulsanti */
+  border: none;
+  background: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--verde);
+}
+
+/* Badge in una griglia da 3 colonne: le righe vanno a capo da sole */
+.lista-badge {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);   /* 3 colonne uguali */
+  row-gap: 18px;                           /* spazio tra una riga e l'altra */
+}
+.badge-premio {
+  text-align: center;
+}
+/* Riquadro colorato con l'icona del badge */
+.badge-icona {
+  width: 50px;
+  height: 50px;
+  margin: 0 auto 8px;        /* auto ai lati = centrato | 8px sotto */
+  display: flex;
+  justify-content: center;
+  align-items: center;       /* icona al centro del riquadro */
+  border: 3px solid var(--bianco);
+  border-radius: 16px;
+  background: var(--colore-chiaro);
+  color: var(--colore);
+  font-size: 22px;
+  box-shadow: 0 2px 8px rgba(48, 99, 57, .08);
+}
+.badge-nome {
+  font-size: 11px;
+  font-weight: 700;
+}
+.badge-descrizione {
+  font-size: 10px;
+  color: var(--testo-tenue);
+}
+
+/* ---- Chiuso / aperto ----
+   Di base: dal quarto badge in poi nascosti, si vede "Vedi tutti".
+   Quando il JavaScript aggiunge la classe "aperta" alla sezione: si vede tutto, si legge "Mostra meno". */
+.badge-premio:nth-child(n+4) {
+  display: none;
+}
+.sezione-badge.aperta .badge-premio:nth-child(n+4) {
+  display: block;
+}
+
+.testo-chiudi {
+  display: none;
+}
+.sezione-badge.aperta .testo-apri {
+  display: none;
+}
+.sezione-badge.aperta .testo-chiudi {
+  display: inline;
+}
+.sezione-badge.aperta .bi-chevron-down {
+  transform: rotate(180deg);   /* la freccia si gira verso l'alto */
+}
+
+/* Messaggio quando l'utente non ha ancora badge */
+.nessun-badge {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 12px;
   color: var(--testo-tenue);
 }

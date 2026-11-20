@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 342 100">
+  <!--
+    Decorazione in fondo alla card del profilo: larga quanto la card,
+    si appoggia al bordo inferiore (background-position: bottom).
+  -->
+
+  <!-- Onda verde chiaro -->
+  <path d="M0 56 C 36 40 68 25 107 25 C 150 25 170 61 211 61 C 258 61 300 32 342 12 L 342 100 L 0 100 Z"
+        fill="#ecf9ed"/>
+
+  <!-- Germoglio stilizzato a destra (solo contorno) -->
+  <g fill="none" stroke="#bfe5c8" stroke-width="1.6" stroke-linecap="round">
+    <path d="M300 64 C 301 56 303 49 307 44"/>
+    <path d="M307 44 C 309 36 316 32 324 31 C 323 39 316 44 307 44 Z"/>
+    <path d="M301 58 C 297 51 290 48 283 49 C 285 56 292 59 301 58 Z"/>
+  </g>
+</svg>
