@@ -4,6 +4,8 @@ from flask import Blueprint, render_template
 # Dati finti (DA FARE: sostituire con il database)
 from dati_finti import utente, missione, badge_ottenuti, tappe
 
+from regole_gioco import info_livello
+
 # Il Blueprint di questa parte: "principale" è il suo nome
 principale = Blueprint("principale", __name__)
 
@@ -20,6 +22,27 @@ def colore_fiamma(giorni):
         return "arancio"
     else:
         return "giallo"
+
+
+ #Restituisce una copia dell'utente con in più i campi del livello, calcolati dagli XP.
+def completa_utente(utente):
+    attuale, prossimo = info_livello(utente["xp"])
+
+    if prossimo is None:              # ultimo livello: non c'è un obiettivo successivo
+        xp_prossimo = None
+    else:
+        xp_prossimo = prossimo["xp_minimi"]
+
+    return {
+        **utente,
+        "livello": attuale["numero"],
+        "nome_livello": attuale["nome"],
+        "xp_livello_attuale": attuale["xp_minimi"],
+        "xp_prossimo_livello": xp_prossimo,
+    }
+
+
+
 
 # Mappa delle tappe: posizioni a zig-zag (in %) e distanza verticale (in px)
 COLONNE = [50, 70, 50, 30]
@@ -64,32 +87,39 @@ def prepara_mappa(tappe, tappa_attuale):
 # Pagina Home
 @principale.route("/")
 def home():
-    tappe_mappa, puntini = prepara_mappa(tappe, utente["tappa_attuale"])
-
+    utente_completo = completa_utente(utente)
+    tappe_mappa, puntini = prepara_mappa(tappe, utente_completo["tappa_attuale"])
     return render_template(
         "home.html",
-        utente=utente,
+        utente=utente_completo,
         missione=missione,
         tappe=tappe_mappa,
         puntini=puntini,
     )
 
-# Pagina Profilo
+
 @principale.route("/profilo")
 def profilo():
-    # Calcoli per la barra degli XP
-    percentuale_xp = round(utente["xp"] / utente["xp_prossimo_livello"] * 100)
-    xp_mancanti = utente["xp_prossimo_livello"] - utente["xp"]
+    utente_completo = completa_utente(utente)
+    xp = utente_completo["xp"]
+    inizio = utente_completo["xp_livello_attuale"]
+    fine = utente_completo["xp_prossimo_livello"]
+
+    if fine is None:                  # ultimo livello: barra piena
+        percentuale_xp = 100
+        xp_mancanti = 0
+    else:
+        fatti = xp - inizio           # XP guadagnati dentro questo livello
+        costo = fine - inizio         # XP che costa l'intero livello
+        percentuale_xp = round(fatti / costo * 100)
+        xp_mancanti = fine - xp
 
     return render_template(
         "profilo.html",
-        utente=utente,
+        utente=utente_completo,
         percentuale_xp=percentuale_xp,
         xp_mancanti=xp_mancanti,
-        colore_fiamma=colore_fiamma(utente["giorni_di_fila"]),
+        colore_fiamma=colore_fiamma(utente_completo["giorni_di_fila"]),
         badge_ottenuti=badge_ottenuti,
     )
-
-
-
 # DA FARE: pagina Foto (scatta o carica una foto, la manda all'IA)

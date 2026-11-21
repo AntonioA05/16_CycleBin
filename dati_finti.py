@@ -4,10 +4,7 @@
 utente = {
     "nome": "Luca",
     "avatar": "img/avatar/predefinito.png",
-    "livello": 12,
-    "nome_livello": "Il Giardiniere",
     "xp": 1300,
-    "xp_prossimo_livello": 1500,
     "iscritto_da": "settembre",
     "giorni_di_fila": 3,
     "oggetti_riconosciuti": 48,
