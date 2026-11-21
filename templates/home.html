@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block titolo %}Home{% endblock %}
+
+{% block contenuto %}
+
+  <!-- Intestazione -->
+  <header class="intestazione">
+    <img src="{{ url_for('static', filename=utente.avatar) }}" alt="Foto profilo" class="avatar">
+
+    <div class="saluto">
+      <h1>Ciao, {{ utente.nome }}!</h1>
+      <p>Livello {{ utente.livello }}: {{ utente.nome_livello }}</p>
+    </div>
+
+    <button type="button" class="pulsante-tondo" aria-label="Notifiche">
+      <i class="bi bi-bell"></i>
+    </button>
+  </header>
+
+  <!-- Missione del giorno (DA FARE: link alla pagina Foto) -->
+  <a href="#" class="card-missione mt-4">
+    <div class="icona-box">
+      <i class="bi bi-bullseye"></i>
+    </div>
+
+    <div class="testo-missione">
+      <div class="etichetta">Missioni giornaliere</div>
+      <div class="titolo-missione">{{ missione.titolo }}</div>
+    </div>
+
+    <div class="contatore">
+      <strong>{{ missione.fatti }}/{{ missione.obiettivo }}</strong>
+      <small>oggi</small>
+    </div>
+  </a>
+
+    <div class="mappa-tappe" style="--numero-tappe: {{ tappe | length }}">
+
+      <!-- Puntini del percorso (prima delle tappe, così restano sotto) -->
+      {% for puntino in puntini %}
+        <span class="puntino {% if puntino.spento %}spento{% endif %}" style="left: {{ puntino.left }}%; top: {{ puntino.top }}px"></span>
+      {% endfor %}
+
+      <!-- Tappe (DA FARE: link con url_for verso la pagina della tappa) -->
+      {% for tappa in tappe %}
+        <a {% if tappa.stato != 'bloccata' %}href="#"{% endif %} id="tappa-{{ tappa.numero }}" class="tappa {{ tappa.stato }}" style="left: {{ tappa.left }}%; top: {{ tappa.top }}px">
+          <span class="cerchio">{{ tappa.numero }}</span>
+          <span class="nome">{{ tappa.nome }}</span>
+        </a>
+
+        {% if tappa.stato == 'attuale' %}
+          <!-- Invito accanto alla tappa attuale -->
+          <a href="#" class="invito" style="left: {{ tappa.left + 12 }}%; top: {{ tappa.top + 16 }}px">
+            <strong>Inizia qui</strong>
+            <span>{{ tappa.invito }}</span>
+          </a>
+        {% endif %}
+      {% endfor %}
+
+    </div>
+{% endblock %}
