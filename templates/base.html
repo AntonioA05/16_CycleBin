@@ -32,8 +32,7 @@
       <i class="bi bi-house-door"></i>
       <span>Home</span>
     </a>
-    <!-- DA FARE: quando esisterà la pagina Foto, sostituire # con url_for('foto') -->
-    <a href="#" class="scheda">
+    <a href="{{ url_for('principale.foto') }}" class="scheda {% if request.endpoint == 'principale.foto' %}attiva{% endif %}">
       <i class="bi bi-camera"></i>
       <span>Foto</span>
     </a>

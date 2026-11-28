@@ -1,7 +1,7 @@
 # Regole del gioco: uguali per tutti gli utenti, le decidiamo noi.
 # NON vanno nel database: per ogni utente salviamo solo i suoi XP totali,
 # e da quelli ricaviamo livello, nome e barra.
-# Nomi e soglie sono PROVVISORI.
+# Nomi e soglie sono PROVVISORI.e
 
 # xp_minimi = XP TOTALI che servono per essere a quel livello (non il costo del singolo livello).
 # La lista deve essere ordinata con xp_minimi crescenti.
@@ -23,11 +23,24 @@ LIVELLI = [
     {"numero": 15, "nome": "La Leggenda Verde",      "xp_minimi": 2200},
 ]
 
+#Tappe del percorso, uguali per tutti gli utenti 
+TAPPE = [
+    {"numero": 1, "nome": "Carta",    "invito": "Scopri dove va la carta"},
+    {"numero": 2, "nome": "Plastica", "invito": "Scopri dove va la plastica"},
+    {"numero": 3, "nome": "Vetro",    "invito": "Scopri dove va il vetro"},
+    {"numero": 4, "nome": "Organico", "invito": "Scopri dove va l'organico"},
+    {"numero": 5, "nome": "Riciclo",  "invito": "Metti alla prova tutto ciò che sai"},
+    {"numero": 6, "nome": "Carta",    "invito": "Scopri dove va la carta"},
+    {"numero": 7, "nome": "Plastica", "invito": "Scopri dove va la plastica"},
+    {"numero": 8, "nome": "Vetro",    "invito": "Scopri dove va il vetro"},
+    
+]
 
 def info_livello(xp):
-    #Dagli XP totali ricava il livello attuale e il prossimo (None se è l'ultimo).
+    """Dagli XP totali ricava il livello attuale e il prossimo (None se è l'ultimo)."""
     indice = 0
-    for i, livello in enumerate(LIVELLI):
+    for i in range(len(LIVELLI)):
+        livello = LIVELLI[i]
         if xp >= livello["xp_minimi"]:
             indice = i
 

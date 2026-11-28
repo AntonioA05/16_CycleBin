@@ -28,14 +28,3 @@ badge_ottenuti = [
      {"nome": "Esperto",         "descrizione": "Livello 10",       "icona": "star",      "colore": "viola"},
 ]
 
-# Tappe del percorso: uguali per tutti gli utenti
-tappe = [
-    {"numero": 1, "nome": "Carta",    "invito": "Scopri dove va la carta"},
-    {"numero": 2, "nome": "Plastica", "invito": "Scopri dove va la plastica"},
-    {"numero": 3, "nome": "Vetro",    "invito": "Scopri dove va il vetro"},
-    {"numero": 4, "nome": "Organico", "invito": "Scopri dove va l'organico"},
-    {"numero": 5, "nome": "Riciclo",  "invito": "Metti alla prova tutto ciò che sai"},
-    {"numero": 6, "nome": "Carta",    "invito": "Scopri dove va la carta"},
-    {"numero": 7, "nome": "Plastica", "invito": "Scopri dove va la plastica"},
-
-]

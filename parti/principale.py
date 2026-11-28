@@ -2,14 +2,12 @@
 from flask import Blueprint, render_template
 
 # Dati finti (DA FARE: sostituire con il database)
-from dati_finti import utente, missione, badge_ottenuti, tappe
-
-from regole_gioco import info_livello
+from dati_finti import utente, missione, badge_ottenuti
+from regole_gioco import info_livello, TAPPE
 
 # Il Blueprint di questa parte: "principale" è il suo nome
 principale = Blueprint("principale", __name__)
-
-
+    
 # Colore della fiamma in base ai giorni di fila
 def colore_fiamma(giorni):
     if giorni >= 30:
@@ -24,11 +22,11 @@ def colore_fiamma(giorni):
         return "giallo"
 
 
- #Restituisce una copia dell'utente con in più i campi del livello, calcolati dagli XP.
 def completa_utente(utente):
+    """Restituisce una copia dell'utente con in più i campi del livello, calcolati dagli XP."""
     attuale, prossimo = info_livello(utente["xp"])
 
-    if prossimo is None:              # ultimo livello: non c'è un obiettivo successivo
+    if prossimo is None:
         xp_prossimo = None
     else:
         xp_prossimo = prossimo["xp_minimi"]
@@ -41,6 +39,24 @@ def completa_utente(utente):
         "xp_prossimo_livello": xp_prossimo,
     }
 
+def calcola_barra_xp(utente):
+    """Dato l'utente completato, restituisce i dati della barra XP relativi al livello attuale."""
+    xp = utente["xp"]
+    inizio = utente["xp_livello_attuale"]
+    fine = utente["xp_prossimo_livello"]
+
+    xp_fatti = xp - inizio               # XP fatti dentro questo livello (parte da 0)
+
+    if fine is None:                     # ultimo livello: nessun obiettivo
+        xp_livello = None
+        xp_mancanti = 0
+        percentuale = 100
+    else:
+        xp_livello = fine - inizio       # quanto costa il livello
+        xp_mancanti = xp_livello - xp_fatti
+        percentuale = round(xp_fatti / xp_livello * 100)
+
+    return percentuale, xp_fatti, xp_livello, xp_mancanti
 
 
 
@@ -50,11 +66,17 @@ DISTANZA = 82
 
 
 # Calcola posizione e stato di ogni tappa, più i puntini tra una tappa e l'altra
+COLONNE = [50, 70, 50, 30]
+DISTANZA = 82
+
+
+# Calcola posizione e stato di ogni tappa, più i puntini tra una tappa e l'altra
 def prepara_mappa(tappe, tappa_attuale):
     tappe_mappa = []
     puntini = []
 
-    for i, tappa in enumerate(tappe):
+    for i in range(len(tappe)):
+        tappa = tappe[i]
         left = COLONNE[i % len(COLONNE)]
         top = i * DISTANZA
 
@@ -88,7 +110,7 @@ def prepara_mappa(tappe, tappa_attuale):
 @principale.route("/")
 def home():
     utente_completo = completa_utente(utente)
-    tappe_mappa, puntini = prepara_mappa(tappe, utente_completo["tappa_attuale"])
+    tappe_mappa, puntini = prepara_mappa(TAPPE, utente_completo["tappa_attuale"])
     return render_template(
         "home.html",
         utente=utente_completo,
@@ -97,29 +119,22 @@ def home():
         puntini=puntini,
     )
 
-
 @principale.route("/profilo")
 def profilo():
     utente_completo = completa_utente(utente)
-    xp = utente_completo["xp"]
-    inizio = utente_completo["xp_livello_attuale"]
-    fine = utente_completo["xp_prossimo_livello"]
-
-    if fine is None:                  # ultimo livello: barra piena
-        percentuale_xp = 100
-        xp_mancanti = 0
-    else:
-        fatti = xp - inizio           # XP guadagnati dentro questo livello
-        costo = fine - inizio         # XP che costa l'intero livello
-        percentuale_xp = round(fatti / costo * 100)
-        xp_mancanti = fine - xp
+    percentuale_xp, xp_fatti, xp_livello, xp_mancanti = calcola_barra_xp(utente_completo)
 
     return render_template(
         "profilo.html",
         utente=utente_completo,
         percentuale_xp=percentuale_xp,
+        xp_fatti=xp_fatti,
+        xp_livello=xp_livello,
         xp_mancanti=xp_mancanti,
         colore_fiamma=colore_fiamma(utente_completo["giorni_di_fila"]),
         badge_ottenuti=badge_ottenuti,
     )
-# DA FARE: pagina Foto (scatta o carica una foto, la manda all'IA)
+
+@principale.route("/foto")
+def foto():
+    return render_template("foto.html", missione=missione)

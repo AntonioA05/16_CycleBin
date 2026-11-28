@@ -23,16 +23,27 @@
           <p class="iscritto">Coltivi buone abitudini da {{ utente.iscritto_da }}</p>
         </div>
       </div>
+
       <!-- Avanzamento verso il livello successivo -->
       <div class="riga-xp">
-        <strong>{{ utente.xp }} / {{ utente.xp_prossimo_livello }} XP</strong>
-        <span>Livello {{ utente.livello + 1 }}</span>
+        {% if xp_livello %}
+          <strong>{{ xp_fatti }} / {{ xp_livello }} XP</strong>
+          <span>Livello {{ utente.livello + 1 }}</span>
+        {% else %}
+          <strong>Livello massimo</strong>
+        {% endif %}
       </div>
       <div class="barra-xp">
-      <div class="riempimento" style="width: {{ percentuale_xp }}%"></div>
+        <div class="riempimento" style="width: {{ percentuale_xp }}%"></div>
       </div>
-      <p class="messaggio-xp">Ancora {{ xp_mancanti }} XP per il prossimo livello!</p>
+      {% if xp_livello %}
+        <p class="messaggio-xp">Ancora {{ xp_mancanti }} XP per il prossimo livello!</p>
+      {% else %}
+        <p class="messaggio-xp">Hai raggiunto il livello più alto!</p>
+      {% endif %}
     </section>
+
+    
     <!-- Statistiche -->
     <section class="riquadro statistiche mt-4">
       <div class="statistica">
@@ -53,6 +64,7 @@
     <section class="sezione-badge mt-4" id="sezione-badge">
       <div class="riga-titolo">
         <h2 class="titolo-sezione">I tuoi badge</h2>
+
 
         <!-- Il pulsante serve solo se ci sono più di 3 badge -->
         {% if badge_ottenuti | length > 3 %}
