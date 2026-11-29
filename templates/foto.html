@@ -4,66 +4,81 @@
 
 {% block contenuto %}
 
-  <!-- Intestazione: stessa struttura del Profilo (titolo + pulsante tondo) -->
-  <header class="intestazione">
-    <h1 class="titolo-pagina">Dove lo butto?</h1>
-    <button type="button" class="pulsante-tondo" aria-label="Come funziona">
-      <i class="bi bi-question-circle"></i>
-    </button>
-  </header>
+    <!-- Intestazione: stessa struttura del Profilo (titolo + pulsante tondo) -->
+    <header class="intestazione">
+        <h1 class="titolo-pagina">Dove lo butto?</h1>
+        <button type="button" class="pulsante-tondo" aria-label="Come funziona">
+            <i class="bi bi-question-circle"></i>
+        </button>
+    </header>
 
-  <!-- Card missione: come nella Home, ma div invece di link -->
-  <div class="card-missione mt-4">
-    <div class="icona-box">
-      <i class="bi bi-bullseye"></i>
+    <!-- Card missione: come nella Home, ma div invece di link -->
+    <div class="card-missione mt-4">
+        <div class="icona-box">
+            <i class="bi bi-bullseye"></i>
+        </div>
+
+        <div class="testo-missione">
+            <div class="etichetta">Missioni giornaliere</div>
+            <div class="titolo-missione">{{ missione.titolo }}</div>
+        </div>
+
+        <div class="contatore">
+            <strong>{{ missione.fatti }}/{{ missione.obiettivo }}</strong>
+            <small>oggi</small>
+        </div>
     </div>
 
-    <div class="testo-missione">
-      <div class="etichetta">Missioni giornaliere</div>
-      <div class="titolo-missione">{{ missione.titolo }}</div>
+    <!--zona foto, il JS aggiunge "con-foto" quando l'utente sceglie una foto -->
+    <div class="zona-foto" id="zona-foto">
+
+        <!-- Cornice: aiuta a inquadrare e contiene l'anteprima della foto -->
+        <div class="riquadro cornice mt-4">
+            <!-- anteprima, per prima così gli angoli restano disegnati sopra -->
+            <img id="anteprima" class="anteprima" alt="Anteprima della foto">
+
+            <span class="etichetta-cornice">Inquadra un solo oggetto</span>
+
+            <!-- I 4 angoli del mirino -->
+            <span class="angolo alto-sx"></span>
+            <span class="angolo alto-dx"></span>
+            <span class="angolo basso-sx"></span>
+            <span class="angolo basso-dx"></span>
+
+            <i class="bi bi-camera icona-cornice"></i>
+        </div>
+
+        <!-- Tasti: Galleria | Scatta | (vuoto) -->
+        <form method="post" enctype="multipart/form-data" class="tasti-foto mt-4">
+
+            <!-- Input nascosti: li aprono le label qui sotto -->
+            <input type="file" id="input-galleria" name="foto" accept="image/*" hidden>
+            <input type="file" id="input-scatta" name="foto" accept="image/*" capture="environment" hidden>
+
+            <label for="input-galleria" class="tasto-foto">
+                <span class="riquadro icona-galleria"><i class="bi bi-images"></i></span>
+                Galleria
+            </label>
+
+            <label for="input-scatta" class="tasto-foto scatta">
+                <span class="cerchio-scatta"><i class="bi bi-camera"></i></span>
+                Scatta
+            </label>
+
+            <!-- Posto vuoto: in futuro "Ultima scansione" -->
+            <div></div>
+
+            <!-- compare solo quando c'è una foto (classe con-foto) -->
+            <button type="submit" class="pulsante-analizza">Analizza</button>
+
+        </form>
+
     </div>
+    <!-- NUOVO: fine zona foto -->
 
-    <div class="contatore">
-      <strong>{{ missione.fatti }}/{{ missione.obiettivo }}</strong>
-      <small>oggi</small>
-    </div>
-  </div>
-
-  <!-- Cornice: aiuta a inquadrare; più avanti conterrà l'anteprima della foto -->
-  <div class="riquadro cornice mt-4">
-      <span class="etichetta-cornice">Inquadra un solo oggetto</span>
-
-      <!-- I 4 angoli del mirino -->
-      <span class="angolo alto-sx"></span>
-      <span class="angolo alto-dx"></span>
-      <span class="angolo basso-sx"></span>
-      <span class="angolo basso-dx"></span>
-
-      <i class="bi bi-camera icona-cornice"></i>
-  </div>
-
-
-    <!-- Tasti: Galleria | Scatta | (vuoto) -->
-    <form method="post" enctype="multipart/form-data" class="tasti-foto mt-4">
-
-        <!-- Input nascosti: li aprono le label qui sotto -->
-        <input type="file" id="input-galleria" name="foto" accept="image/*" hidden>
-        <input type="file" id="input-scatta" name="foto" accept="image/*" capture="environment" hidden>
-
-        <label for="input-galleria" class="tasto-foto">
-            <span class="riquadro icona-galleria"><i class="bi bi-images"></i></span>
-            Galleria
-        </label>
-
-        <label for="input-scatta" class="tasto-foto scatta">
-            <span class="cerchio-scatta"><i class="bi bi-camera"></i></span>
-            Scatta
-        </label>
-
-        <!-- Posto vuoto: in futuro "Ultima scansione" -->
-        <div></div>
-
-    </form>
-
-   
 {% endblock %}
+
+{% block script %}
+    <script src="{{ url_for('static', filename='js/foto.js') }}"></script>
+{% endblock %}
+
