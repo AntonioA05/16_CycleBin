@@ -22,7 +22,9 @@ def crea_db():
         xp=utente_finto["xp"],
         giorni_di_fila=utente_finto["giorni_di_fila"],
         tappa_attuale=utente_finto["tappa_attuale"],
+        # 92 corrette su 100: il Profilo mostra 92%
         risposte_corrette=utente_finto["risposte_corrette"],
+        risposte_totali=100,
         is_admin=False,
     )
 

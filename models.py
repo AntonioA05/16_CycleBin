@@ -17,18 +17,24 @@ class Utente(UserMixin, db.Model):
     ultimo_giorno_attivo = db.Column(db.Date, nullable=True)
     tappa_attuale = db.Column(db.Integer, default=1, nullable=False)
     risposte_corrette = db.Column(db.Integer, default=0, nullable=False)
+    risposte_totali = db.Column(db.Integer, default=0, nullable=False)
     is_admin = db.Column(db.Boolean, default=False, nullable=False)
     creato_il = db.Column(db.DateTime, default=datetime.now, nullable=False)
 
-    scansioni = db.relationship("Scansione", backref="utente", lazy=True)
-    badge = db.relationship("BadgeOttenuto", backref="utente", lazy=True)
+    # cascade: cancellando un utente si cancellano anche le sue righe collegate
+    scansioni = db.relationship("Scansione", backref="utente", lazy=True,
+                                cascade="all, delete-orphan")
+    badge = db.relationship("BadgeOttenuto", backref="utente", lazy=True,
+                            cascade="all, delete-orphan")
+    quiz = db.relationship("RisultatoQuiz", backref="utente", lazy=True,
+                           cascade="all, delete-orphan")
 
 
 class Scansione(db.Model):
     __tablename__ = "scansione"
 
     id = db.Column(db.Integer, primary_key=True)
-    utente_id = db.Column(db.Integer, db.ForeignKey("utente.id"), nullable=False)
+    utente_id = db.Column(db.Integer, db.ForeignKey("utente.id"), nullable=False, index=True)
     percorso_foto = db.Column(db.String(200), nullable=False)
     oggetto = db.Column(db.String(100), nullable=False)
     materiale = db.Column(db.String(50), nullable=False)
@@ -44,8 +50,22 @@ class BadgeOttenuto(db.Model):
     )
 
     id = db.Column(db.Integer, primary_key=True)
-    utente_id = db.Column(db.Integer, db.ForeignKey("utente.id"), nullable=False)
+    utente_id = db.Column(db.Integer, db.ForeignKey("utente.id"), nullable=False, index=True)
     codice_badge = db.Column(db.String(50), nullable=False)
+    data = db.Column(db.DateTime, default=datetime.now, nullable=False)
+
+
+class RisultatoQuiz(db.Model):
+    """Una riga per ogni quiz completato: dopo una foto oppure di una tappa."""
+    __tablename__ = "risultato_quiz"
+
+    id = db.Column(db.Integer, primary_key=True)
+    utente_id = db.Column(db.Integer, db.ForeignKey("utente.id"), nullable=False, index=True)
+    scansione_id = db.Column(db.Integer, db.ForeignKey("scansione.id"), nullable=True)
+    tappa = db.Column(db.Integer, nullable=True)
+    corrette = db.Column(db.Integer, nullable=False)
+    totale = db.Column(db.Integer, nullable=False)
+    xp_guadagnati = db.Column(db.Integer, default=0, nullable=False)
     data = db.Column(db.DateTime, default=datetime.now, nullable=False)
 
 

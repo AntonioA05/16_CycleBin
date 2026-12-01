@@ -14,6 +14,13 @@ MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno",
         "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"]
 
 
+def percentuale_corrette(corrette, totali):
+    """Percentuale di risposte giuste; 0 se non si è ancora risposto a niente."""
+    if totali == 0:
+        return 0
+    return round(corrette / totali * 100)
+
+
 def utente_per_template(utente):
     """Trasforma un Utente del database in un dizionario con le chiavi usate dai template."""
     return {
@@ -23,7 +30,8 @@ def utente_per_template(utente):
         "iscritto_da": MESI[utente.creato_il.month - 1],
         "giorni_di_fila": utente.giorni_di_fila,
         "oggetti_riconosciuti": len(utente.scansioni),
-        "risposte_corrette": utente.risposte_corrette,
+        "risposte_corrette": percentuale_corrette(utente.risposte_corrette,
+                                                  utente.risposte_totali),
         "tappa_attuale": utente.tappa_attuale,
     }
 

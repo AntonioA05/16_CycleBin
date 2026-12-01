@@ -3,8 +3,8 @@ from sqlalchemy.exc import IntegrityError
 from werkzeug.security import generate_password_hash
 
 from estensioni import db
-from models import Utente, Scansione
-from parti.principale import utente_per_template
+from models import Utente, Scansione, BadgeOttenuto
+from parti.principale import utente_per_template, percentuale_corrette
 
 
 def nuovo_utente(email="test@cyclebin.it"):
@@ -65,3 +65,36 @@ def test_utente_per_template_ha_tutte_le_chiavi(app):
         "oggetti_riconosciuti", "risposte_corrette", "tappa_attuale",
     }
     assert dati["oggetti_riconosciuti"] == 0
+
+
+def test_stesso_badge_non_si_ottiene_due_volte(app):
+    utente = salva(nuovo_utente())
+    salva(BadgeOttenuto(utente_id=utente.id, codice_badge="esperto"))
+
+    with pytest.raises(IntegrityError):
+        salva(BadgeOttenuto(utente_id=utente.id, codice_badge="esperto"))
+
+
+def test_cancellando_l_utente_si_cancellano_scansioni_e_badge(app):
+    utente = salva(nuovo_utente())
+    salva(Scansione(
+        utente_id=utente.id,
+        percorso_foto="uploads/prova.jpg",
+        oggetto="Bottiglia",
+        materiale="Plastica",
+        bidone="Plastica",
+        spiegazione="Va nella plastica.",
+    ))
+    salva(BadgeOttenuto(utente_id=utente.id, codice_badge="esperto"))
+
+    db.session.delete(utente)
+    db.session.commit()
+
+    assert Scansione.query.count() == 0
+    assert BadgeOttenuto.query.count() == 0
+
+
+def test_percentuale_corrette():
+    assert percentuale_corrette(0, 0) == 0
+    assert percentuale_corrette(92, 100) == 92
+    assert percentuale_corrette(2, 3) == 67
