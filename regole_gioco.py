@@ -50,3 +50,43 @@ def info_livello(xp):
     else:
         prossimo = None
     return attuale, prossimo
+
+# Catalogo dei badge: la chiave è il codice salvato nel database (BadgeOttenuto.codice_badge)
+BADGE = {
+    "primo_germoglio": {
+        "nome": "Primo germoglio",
+        "descrizione": "Primo oggetto",
+        "icona": "leaf",
+        "colore": "verde",
+    },
+    "occhio_di_lince": {
+        "nome": "Occhio di lince",
+        "descrizione": "25 scansioni",
+        "icona": "eye",
+        "colore": "blu",
+    },
+    "una_settimana": {
+        "nome": "Una settimana!",
+        "descrizione": "7 giorni di fila",
+        "icona": "trophy",
+        "colore": "giallo",
+    },
+    "mente_brillante": {
+        "nome": "Mente brillante",
+        "descrizione": "10 quiz perfetti",
+        "icona": "lightbulb",
+        "colore": "arancio",
+    },
+    "riciclatore": {
+        "nome": "Riciclatore",
+        "descrizione": "50 scansioni",
+        "icona": "recycle",
+        "colore": "rosso",
+    },
+    "esperto": {
+        "nome": "Esperto",
+        "descrizione": "Livello 10",
+        "icona": "star",
+        "colore": "viola",
+    },
+}

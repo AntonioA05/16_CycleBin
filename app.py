@@ -27,5 +27,9 @@ def create_app(config_test=None):
     app.register_blueprint(principale)
     app.register_blueprint(account)
     app.register_blueprint(gioco)
+    
+    # Registra i comandi da terminale
+    from comandi import crea_db
+    app.cli.add_command(crea_db)
 
     return app
