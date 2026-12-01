@@ -219,3 +219,7 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 .DS_Store
+
+# Foto caricate dagli utenti (teniamo solo .gitkeep)
+static/uploads/*
+!static/uploads/.gitkeep

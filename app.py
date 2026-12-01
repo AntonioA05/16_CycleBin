@@ -1,14 +1,31 @@
-# app.py: crea l'applicazione e aggancia le varie parti
+import os
 from flask import Flask
+from estensioni import db, login_manager
 
-from parti.principale import principale
-from parti.account import account
-from parti.gioco import gioco
 
-# Crea l'applicazione
-app = Flask(__name__)
+def create_app(config_test=None):
+    app = Flask(__name__)
+    app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "solo-sviluppo")
+    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///cyclebin.db"
+    app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024  # foto max 10 MB
+    app.config["USA_IA_FINTA"] = os.environ.get("USA_IA_FINTA") == "1"
 
-# Registra le parti (Blueprint)
-app.register_blueprint(principale)
-app.register_blueprint(account)
-app.register_blueprint(gioco)
+    if config_test:
+        app.config.update(config_test)  # sempre prima di init_app
+
+    db.init_app(app)
+    login_manager.init_app(app)
+
+    # Registra i modelli in SQLAlchemy
+    import models  # noqa: F401
+
+    # Registra le parti (Blueprint)
+    from parti.principale import principale
+    from parti.account import account
+    from parti.gioco import gioco
+
+    app.register_blueprint(principale)
+    app.register_blueprint(account)
+    app.register_blueprint(gioco)
+
+    return app
