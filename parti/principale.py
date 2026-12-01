@@ -1,13 +1,52 @@
 # Pagine principali: Home, Profilo (DA FARE: Foto)
 from flask import Blueprint, render_template
 
-# Dati finti (DA FARE: sostituire con il database)
-from dati_finti import utente, missione, badge_ottenuti
-from regole_gioco import info_livello, TAPPE
+# La missione resta finta: non è un dato del singolo utente
+from dati_finti import missione
+from estensioni import db
+from models import Utente
+from regole_gioco import info_livello, TAPPE, BADGE
 
 # Il Blueprint di questa parte: "principale" è il suo nome
 principale = Blueprint("principale", __name__)
     
+MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno",
+        "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"]
+
+
+def percentuale_corrette(corrette, totali):
+    """Percentuale di risposte giuste; 0 se non si è ancora risposto a niente."""
+    if totali == 0:
+        return 0
+    return round(corrette / totali * 100)
+
+
+def utente_per_template(utente):
+    """Trasforma un Utente del database in un dizionario con le chiavi usate dai template."""
+    return {
+        "nome": utente.nome,
+        "avatar": utente.avatar,
+        "xp": utente.xp,
+        "iscritto_da": MESI[utente.creato_il.month - 1],
+        "giorni_di_fila": utente.giorni_di_fila,
+        "oggetti_riconosciuti": len(utente.scansioni),
+        "risposte_corrette": percentuale_corrette(utente.risposte_corrette,
+                                                  utente.risposte_totali),
+        "tappa_attuale": utente.tappa_attuale,
+    }
+
+
+def badge_per_template(utente):
+    """Per ogni badge ottenuto prende nome, descrizione, icona e colore dal dizionario BADGE."""
+    return [BADGE[b.codice_badge] for b in utente.badge if b.codice_badge in BADGE]
+
+
+def utente_corrente():
+    # TEMPORANEO: finché il login di B non è su main si usa l'utente di prova.
+    # Dopo il merge: restituire current_user.
+    return db.session.get(Utente, 1)
+
+
 # Colore della fiamma in base ai giorni di fila
 def colore_fiamma(giorni):
     if giorni >= 30:
@@ -66,11 +105,6 @@ DISTANZA = 82
 
 
 # Calcola posizione e stato di ogni tappa, più i puntini tra una tappa e l'altra
-COLONNE = [50, 70, 50, 30]
-DISTANZA = 82
-
-
-# Calcola posizione e stato di ogni tappa, più i puntini tra una tappa e l'altra
 def prepara_mappa(tappe, tappa_attuale):
     tappe_mappa = []
     puntini = []
@@ -109,7 +143,7 @@ def prepara_mappa(tappe, tappa_attuale):
 # Pagina Home
 @principale.route("/")
 def home():
-    utente_completo = completa_utente(utente)
+    utente_completo = completa_utente(utente_per_template(utente_corrente()))
     tappe_mappa, puntini = prepara_mappa(TAPPE, utente_completo["tappa_attuale"])
     return render_template(
         "home.html",
@@ -121,7 +155,8 @@ def home():
 
 @principale.route("/profilo")
 def profilo():
-    utente_completo = completa_utente(utente)
+    utente = utente_corrente()
+    utente_completo = completa_utente(utente_per_template(utente))
     percentuale_xp, xp_fatti, xp_livello, xp_mancanti = calcola_barra_xp(utente_completo)
 
     return render_template(
@@ -132,7 +167,7 @@ def profilo():
         xp_livello=xp_livello,
         xp_mancanti=xp_mancanti,
         colore_fiamma=colore_fiamma(utente_completo["giorni_di_fila"]),
-        badge_ottenuti=badge_ottenuti,
+        badge_ottenuti=badge_per_template(utente),
     )
 
 @principale.route("/foto")
