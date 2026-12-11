@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block titolo %}Impostazioni - CycleBin{% endblock %}
+
+{% block contenuto %}
+  <h1 class="h3 mb-4">Impostazioni</h1>
+
+  <h2 class="h5 mb-3">Dati personali</h2>
+  <form class="mb-4" method="post" action="{{ url_for('account.impostazioni') }}">
+    <input type="hidden" name="azione" value="profilo">
+
+    <div class="mb-3">
+      <label class="form-label" for="nome">Nome</label>
+      <input class="form-control" id="nome" type="text" name="nome" value="{{ nome }}" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="comune">Comune</label>
+      <input class="form-control" id="comune" type="text" name="comune" value="{{ comune }}" required>
+    </div>
+
+    <button class="btn btn-success" type="submit">Salva modifiche</button>
+  </form>
+
+  <hr>
+
+  <h2 class="h5 mb-3">Cambia password</h2>
+  <form class="mb-4" method="post" action="{{ url_for('account.impostazioni') }}">
+    <input type="hidden" name="azione" value="password">
+
+    <div class="mb-3">
+      <label class="form-label" for="password_attuale">Password attuale</label>
+      <input class="form-control" id="password_attuale" type="password" name="password_attuale" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="nuova_password">Nuova password (almeno 8 caratteri)</label>
+      <input class="form-control" id="nuova_password" type="password" name="nuova_password" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="conferma">Conferma nuova password</label>
+      <input class="form-control" id="conferma" type="password" name="conferma" required>
+    </div>
+
+    <button class="btn btn-outline-success" type="submit">Aggiorna password</button>
+  </form>
+
+  <hr>
+
+  <div class="d-flex gap-2">
+    {% if current_user.is_admin %}
+      <a class="btn btn-outline-dark" href="{{ url_for('account.admin') }}">Pannello Admin</a>
+    {% endif %}
+    <a class="btn btn-outline-danger" href="{{ url_for('account.logout') }}">Esci (Logout)</a>
+  </div>
+{% endblock %}
