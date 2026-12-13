@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titolo %}Accesso negato - CycleBin{% endblock %}
+
+{% block contenuto %}
+  <div class="pagina-accesso text-center">
+    <div class="riquadro card-account">
+      <div class="logo-accesso errore colore-rosso">
+        <i class="bi bi-shield-lock"></i>
+      </div>
+
+      <h1 class="titolo-accesso">Accesso riservato</h1>
+      <p class="sottotitolo-accesso mb-4">
+        Non hai i permessi per visualizzare questa sezione. È riservata agli amministratori di CycleBin.
+      </p>
+
+      <a href="{{ url_for('principale.home') }}" class="pulsante-verde">
+        Torna alla Home
+      </a>
+    </div>
+  </div>
+{% endblock %}

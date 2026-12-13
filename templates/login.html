@@ -2,30 +2,46 @@
 {% block titolo %}Accedi - CycleBin{% endblock %}
 
 {% block contenuto %}
-  <h1 class="h3 mb-3">Accedi</h1>
-
-  <form method="post" action="{{ url_for('account.login') }}">
-    <div class="mb-3">
-      <label class="form-label" for="email">Email</label>
-      <input class="form-control" id="email" type="email" name="email" value="{{ email }}" required>
+  <div class="pagina-accesso">
+    <div class="text-center mb-3">
+      <div class="logo-accesso">
+        <i class="bi bi-recycle"></i>
+      </div>
+      <h1 class="titolo-accesso">Bentornato su CycleBin</h1>
+      <p class="sottotitolo-accesso">Accedi per continuare il tuo percorso</p>
     </div>
 
-    <div class="mb-3">
-      <label class="form-label" for="password">Password</label>
-      <input class="form-control" id="password" type="password" name="password" required>
+    <div class="riquadro card-account">
+      <form method="post" action="{{ url_for('account.login') }}">
+        <div class="mb-3">
+          <label class="form-label etichetta-campo" for="email">Email</label>
+          <div class="input-group">
+            <span class="input-group-text icona-campo border-end-0"><i class="bi bi-envelope"></i></span>
+            <input class="form-control campo-account border-start-0 ps-0" id="email" type="email" name="email" value="{{ email }}" placeholder="nome@esempio.it" required>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label etichetta-campo" for="password">Password</label>
+          <div class="input-group">
+            <span class="input-group-text icona-campo border-end-0"><i class="bi bi-lock"></i></span>
+            <input class="form-control campo-account border-start-0 ps-0" id="password" type="password" name="password" placeholder="La tua password" required>
+          </div>
+        </div>
+
+        <div class="form-check mb-4">
+          <input class="form-check-input" id="ricordami" type="checkbox" name="ricordami">
+          <label class="form-check-label small testo-tenue" for="ricordami">Ricordami su questo dispositivo</label>
+        </div>
+
+        <button class="pulsante-verde" type="submit">Accedi</button>
+      </form>
+
+      <p class="mt-3 mb-0 text-center small testo-tenue">
+        Non hai un account? <a class="link-account" href="{{ url_for('account.registrazione') }}">Registrati</a>
+      </p>
     </div>
-
-    <div class="form-check mb-3">
-      <input class="form-check-input" id="ricordami" type="checkbox" name="ricordami">
-      <label class="form-check-label" for="ricordami">Ricordami</label>
-    </div>
-
-    <button class="btn btn-success w-100" type="submit">Accedi</button>
-  </form>
-
-  <p class="mt-3 text-center">
-    Non hai un account? <a href="{{ url_for('account.registrazione') }}">Registrati</a>
-  </p>
+  </div>
 {% endblock %}
 
 {% block barra %}{% endblock %}

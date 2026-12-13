@@ -2,55 +2,89 @@
 {% block titolo %}Impostazioni - CycleBin{% endblock %}
 
 {% block contenuto %}
-  <h1 class="h3 mb-4">Impostazioni</h1>
+  <header class="intestazione">
+    <a href="{{ url_for('principale.profilo') }}" class="pulsante-tondo" aria-label="Torna al profilo">
+      <i class="bi bi-arrow-left"></i>
+    </a>
+    <h1 class="titolo-pagina">Impostazioni</h1>
+  </header>
 
-  <h2 class="h5 mb-3">Dati personali</h2>
-  <form class="mb-4" method="post" action="{{ url_for('account.impostazioni') }}">
-    <input type="hidden" name="azione" value="profilo">
-
-    <div class="mb-3">
-      <label class="form-label" for="nome">Nome</label>
-      <input class="form-control" id="nome" type="text" name="nome" value="{{ nome }}" required>
+  <section class="riquadro card-account mt-4">
+    <div class="testata-card">
+      <span class="icona-sezione colore-verde">
+        <i class="bi bi-person-vcard"></i>
+      </span>
+      <div>
+        <h2 class="titolo-sezione">Dati personali</h2>
+        <div class="sottotitolo-card">{{ current_user.email }}</div>
+      </div>
     </div>
 
-    <div class="mb-3">
-      <label class="form-label" for="comune">Comune</label>
-      <input class="form-control" id="comune" type="text" name="comune" value="{{ comune }}" required>
+    <form method="post" action="{{ url_for('account.impostazioni') }}">
+      <input type="hidden" name="azione" value="profilo">
+
+      <div class="mb-3">
+        <label class="form-label etichetta-campo" for="nome">Nome</label>
+        <input class="form-control campo-account" id="nome" type="text" name="nome" value="{{ nome }}" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label etichetta-campo" for="comune">Comune</label>
+        <select class="form-select campo-account" id="comune" name="comune" required>
+          {% if comune and comune not in comuni %}
+            <option value="{{ comune }}" selected>{{ comune }}</option>
+          {% endif %}
+          {% for c in comuni %}
+            <option value="{{ c }}" {% if comune == c %}selected{% endif %}>{{ c }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <button class="pulsante-verde" type="submit">Salva modifiche</button>
+    </form>
+  </section>
+
+  <section class="riquadro card-account mt-3">
+    <div class="testata-card">
+      <span class="icona-sezione colore-verde">
+        <i class="bi bi-shield-lock"></i>
+      </span>
+      <h2 class="titolo-sezione">Sicurezza</h2>
     </div>
 
-    <button class="btn btn-success" type="submit">Salva modifiche</button>
-  </form>
+    <form method="post" action="{{ url_for('account.impostazioni') }}">
+      <input type="hidden" name="azione" value="password">
 
-  <hr>
+      <div class="mb-3">
+        <label class="form-label etichetta-campo" for="password_attuale">Password attuale</label>
+        <input class="form-control campo-account" id="password_attuale" type="password" name="password_attuale" required>
+      </div>
 
-  <h2 class="h5 mb-3">Cambia password</h2>
-  <form class="mb-4" method="post" action="{{ url_for('account.impostazioni') }}">
-    <input type="hidden" name="azione" value="password">
+      <div class="mb-3">
+        <label class="form-label etichetta-campo" for="nuova_password">Nuova password (almeno 8 caratteri)</label>
+        <input class="form-control campo-account" id="nuova_password" type="password" name="nuova_password" required>
+      </div>
 
-    <div class="mb-3">
-      <label class="form-label" for="password_attuale">Password attuale</label>
-      <input class="form-control" id="password_attuale" type="password" name="password_attuale" required>
+      <div class="mb-3">
+        <label class="form-label etichetta-campo" for="conferma">Conferma nuova password</label>
+        <input class="form-control campo-account" id="conferma" type="password" name="conferma" required>
+      </div>
+
+      <button class="pulsante-secondario" type="submit">Aggiorna password</button>
+    </form>
+  </section>
+
+  <section class="riquadro card-account mt-3">
+    <h2 class="titolo-sezione mb-3">Account</h2>
+    <div class="d-grid gap-2">
+      {% if current_user.is_admin %}
+        <a class="pulsante-neutro" href="{{ url_for('account.admin') }}">
+          <i class="bi bi-speedometer2 me-1"></i> Pannello Admin
+        </a>
+      {% endif %}
+      <a class="pulsante-pericolo colore-rosso" href="{{ url_for('account.logout') }}">
+        <i class="bi bi-box-arrow-right me-1"></i> Esci (Logout)
+      </a>
     </div>
-
-    <div class="mb-3">
-      <label class="form-label" for="nuova_password">Nuova password (almeno 8 caratteri)</label>
-      <input class="form-control" id="nuova_password" type="password" name="nuova_password" required>
-    </div>
-
-    <div class="mb-3">
-      <label class="form-label" for="conferma">Conferma nuova password</label>
-      <input class="form-control" id="conferma" type="password" name="conferma" required>
-    </div>
-
-    <button class="btn btn-outline-success" type="submit">Aggiorna password</button>
-  </form>
-
-  <hr>
-
-  <div class="d-flex gap-2">
-    {% if current_user.is_admin %}
-      <a class="btn btn-outline-dark" href="{{ url_for('account.admin') }}">Pannello Admin</a>
-    {% endif %}
-    <a class="btn btn-outline-danger" href="{{ url_for('account.logout') }}">Esci (Logout)</a>
-  </div>
+  </section>
 {% endblock %}

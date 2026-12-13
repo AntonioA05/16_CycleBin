@@ -1,17 +1,17 @@
-# Pagine principali: Home, Profilo (DA FARE: Foto)
+# Pagine principali: Home, Profilo, Foto
+from datetime import date
 from flask import Blueprint, render_template
+from flask_login import current_user
 
-# La missione resta finta: non è un dato del singolo utente
-from dati_finti import missione
-from estensioni import db
-from models import Utente
 from regole_gioco import info_livello, TAPPE, BADGE
 
 # Il Blueprint di questa parte: "principale" è il suo nome
 principale = Blueprint("principale", __name__)
-    
+
 MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno",
         "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"]
+
+OBIETTIVO_MISSIONE_GIORNALIERA = 3
 
 
 def percentuale_corrette(corrette, totali):
@@ -42,10 +42,19 @@ def badge_per_template(utente):
 
 
 def utente_corrente():
-    # TEMPORANEO: finché il login di B non è su main si usa l'utente di prova.
-    # Dopo il merge: restituire current_user.
-    return db.session.get(Utente, 1)
+    return current_user
 
+
+def missione_giornaliera(utente, oggi=None):
+    """Calcola l'avanzamento della missione giornaliera dalle scansioni fatte nel giorno indicato."""
+    if oggi is None:
+        oggi = date.today()
+    scansioni_oggi = sum(1 for s in utente.scansioni if s.data.date() == oggi)
+    return {
+        "titolo": f"Scansiona {OBIETTIVO_MISSIONE_GIORNALIERA} oggetti",
+        "fatti": min(scansioni_oggi, OBIETTIVO_MISSIONE_GIORNALIERA),
+        "obiettivo": OBIETTIVO_MISSIONE_GIORNALIERA,
+    }
 
 # Colore della fiamma in base ai giorni di fila
 def colore_fiamma(giorni):
@@ -78,6 +87,7 @@ def completa_utente(utente):
         "xp_prossimo_livello": xp_prossimo,
     }
 
+
 def calcola_barra_xp(utente):
     """Dato l'utente completato, restituisce i dati della barra XP relativi al livello attuale."""
     xp = utente["xp"]
@@ -96,7 +106,6 @@ def calcola_barra_xp(utente):
         percentuale = round(xp_fatti / xp_livello * 100)
 
     return percentuale, xp_fatti, xp_livello, xp_mancanti
-
 
 
 # Mappa delle tappe: posizioni a zig-zag (in %) e distanza verticale (in px)
@@ -143,15 +152,17 @@ def prepara_mappa(tappe, tappa_attuale):
 # Pagina Home
 @principale.route("/")
 def home():
-    utente_completo = completa_utente(utente_per_template(utente_corrente()))
+    utente = utente_corrente()
+    utente_completo = completa_utente(utente_per_template(utente))
     tappe_mappa, puntini = prepara_mappa(TAPPE, utente_completo["tappa_attuale"])
     return render_template(
         "home.html",
         utente=utente_completo,
-        missione=missione,
+        missione=missione_giornaliera(utente),
         tappe=tappe_mappa,
         puntini=puntini,
     )
+
 
 @principale.route("/profilo")
 def profilo():
@@ -170,6 +181,7 @@ def profilo():
         badge_ottenuti=badge_per_template(utente),
     )
 
+
 @principale.route("/foto")
 def foto():
-    return render_template("foto.html", missione=missione)
+    return render_template("foto.html", missione=missione_giornaliera(utente_corrente()))
