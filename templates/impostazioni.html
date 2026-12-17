@@ -31,8 +31,9 @@
       <div class="mb-3">
         <label class="form-label etichetta-campo" for="comune">Comune</label>
         <select class="form-select campo-account" id="comune" name="comune" required>
-          {% if comune and comune not in comuni %}
-            <option value="{{ comune }}" selected>{{ comune }}</option>
+          {# Se il comune salvato non è più tra quelli supportati, l'utente deve sceglierne uno nuovo #}
+          {% if comune not in comuni %}
+            <option value="" disabled selected>Seleziona il tuo comune</option>
           {% endif %}
           {% for c in comuni %}
             <option value="{{ c }}" {% if comune == c %}selected{% endif %}>{{ c }}</option>
