@@ -12,7 +12,10 @@ account = Blueprint("account", __name__)
 
 EMAIL_REGEX = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 PAGINE_LIBERE = {"account.login", "account.registrazione", "static"}
-
+COMUNI = [
+    "Bari",
+    "Gioia del Colle",
+]
 login_manager.login_view = "account.login"
 login_manager.login_message = "Accedi per continuare."
 
@@ -52,8 +55,8 @@ def valida_profilo(nome, comune):
 
     if not (2 <= len(nome) <= 30):
         errori.append("Il nome deve avere tra 2 e 30 caratteri.")
-    if not (2 <= len(comune) <= 60):
-        errori.append("Inserisci un comune valido (tra 2 e 60 caratteri).")
+    if comune not in COMUNI:
+        errori.append("Seleziona un comune dalla lista.")
 
     return errori
 
@@ -118,7 +121,7 @@ def registrazione():
             for errore in errori:
                 flash(errore, "danger")
             return render_template(
-                "registrazione.html", nome=nome, email=email, comune=comune
+                "registrazione.html", nome=nome, email=email, comune=comune, comuni=COMUNI
             )
 
         nuovo_utente = Utente(
@@ -133,8 +136,7 @@ def registrazione():
         login_user(nuovo_utente)
         return redirect(url_for("principale.home"))
 
-    return render_template("registrazione.html", nome="", email="", comune="")
-
+    return render_template("registrazione.html", nome="", email="", comune="", comuni=COMUNI)
 
 @account.route("/login", methods=["GET", "POST"])
 def login():
@@ -205,7 +207,7 @@ def impostazioni():
                 flash("Password aggiornata con successo.", "success")
                 return redirect(url_for("account.impostazioni"))
 
-    return render_template("impostazioni.html", nome=nome, comune=comune)
+    return render_template("impostazioni.html", nome=nome, comune=comune, comuni=COMUNI)
 
 
 @account.route("/admin")
@@ -229,3 +231,7 @@ def admin():
     return render_template(
         "admin.html", righe=righe, totale_scansioni=totale_scansioni
     )
+
+@account.app_errorhandler(403)
+def accesso_negato(errore):
+    return render_template("403.html"), 403

@@ -660,3 +660,205 @@
 .zona-foto.con-foto .angolo {
   border-color: var(--bianco);   /* angoli bianchi: si vedono sopra la foto */
 }
+
+/* =========================================================
+7. ACCOUNT (login, registrazione, impostazioni, 403)
+   ========================================================= */
+
+/* I link con classe .pulsante-tondo si centrano come i <button> */
+a.pulsante-tondo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+/* Centratura verticale per login, registrazione e 403 */
+.pagina-accesso {
+  min-height: calc(100vh - 110px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 24px;
+}
+
+/* Cerchio decorativo in cima alle pagine di accesso */
+.logo-accesso {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--verde), var(--verde-scuro));
+  color: var(--bianco);
+  font-size: 32px;
+  box-shadow: 0 8px 18px rgba(76, 161, 84, .25);
+}
+
+.logo-accesso.errore {
+  background: var(--colore-chiaro);
+  color: var(--colore);
+  box-shadow: none;
+}
+
+.titolo-accesso {
+  margin: 0 0 4px;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--testo);
+}
+
+.sottotitolo-accesso {
+  margin: 0;
+  font-size: 13px;
+  color: var(--testo-tenue);
+}
+
+/* Card dei form: variante di .riquadro */
+.card-account {
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(48, 99, 57, .08);
+}
+
+/* Intestazione interna delle card di Impostazioni */
+.testata-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.icona-sezione {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--colore-chiaro);
+  color: var(--colore);
+  font-size: 18px;
+}
+
+.sottotitolo-card {
+  font-size: 12px;
+  color: var(--testo-tenue);
+}
+
+/* Campi e icone dei form */
+.etichetta-campo {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--testo);
+}
+
+.icona-campo {
+  background: var(--sfondo);
+  border-color: var(--bordo);
+  color: var(--verde);
+}
+
+.campo-account {
+  border-color: var(--bordo);
+  color: var(--testo);
+}
+
+.campo-account:focus {
+  border-color: var(--verde);
+  box-shadow: 0 0 0 0.2rem rgba(76, 161, 84, .18);
+}
+
+/* Pulsanti delle pagine account */
+.pulsante-verde {
+  width: 100%;
+  padding: 11px 16px;
+  border: none;
+  border-radius: 14px;
+  background: var(--verde);
+  color: var(--bianco);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  box-shadow: 0 6px 14px rgba(76, 161, 84, .22);
+}
+
+.pulsante-verde:hover {
+  background: var(--verde-scuro);
+  color: var(--bianco);
+}
+
+.pulsante-secondario {
+  width: 100%;
+  padding: 10px 16px;
+  border: 1px solid var(--verde);
+  border-radius: 14px;
+  background: var(--bianco);
+  color: var(--verde-scuro);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.pulsante-secondario:hover {
+  background: var(--sfondo);
+  color: var(--testo);
+}
+
+.pulsante-neutro {
+  width: 100%;
+  padding: 10px 16px;
+  border: 1px solid var(--bordo);
+  border-radius: 14px;
+  background: var(--bianco);
+  color: var(--testo);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.pulsante-neutro:hover {
+  background: var(--sfondo);
+  color: var(--testo);
+}
+
+.pulsante-pericolo {
+  width: 100%;
+  padding: 10px 16px;
+  border: 1px solid var(--colore);
+  border-radius: 14px;
+  background: var(--bianco);
+  color: var(--colore);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.pulsante-pericolo:hover {
+  background: var(--colore-chiaro);
+  color: var(--colore);
+}
+
+.link-account {
+  color: var(--verde-scuro);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link-account:hover {
+  text-decoration: underline;
+}
+
+.testo-tenue {
+  color: var(--testo-tenue);
+}

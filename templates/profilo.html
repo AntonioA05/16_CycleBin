@@ -3,14 +3,13 @@
 {% block titolo %}Profilo{% endblock %}
 
 {% block contenuto %}
-
-    <!-- Intestazione: titolo e impostazioni -->
+<!-- Intestazione: titolo e impostazioni -->
     <header class="intestazione">
       <h1 class="titolo-pagina">Il tuo profilo</h1>
 
-      <button type="button" class="pulsante-tondo" aria-label="Impostazioni">
+      <a href="{{ url_for('account.impostazioni') }}" class="pulsante-tondo" aria-label="Impostazioni">
         <i class="bi bi-gear"></i>
-      </button>
+      </a>
     </header>
 
     <!-- Card del profilo: avatar, livello, barra degli XP -->
