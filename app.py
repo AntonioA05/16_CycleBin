@@ -9,6 +9,8 @@ def create_app(config_test=None):
     app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///cyclebin.db"
     app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024  # foto max 10 MB
     app.config["USA_IA_FINTA"] = os.environ.get("USA_IA_FINTA") == "1"
+    app.config["GEMINI_API_KEY"] = os.environ.get("GEMINI_API_KEY")
+    app.config["GEMINI_MODELLO"] = os.environ.get("GEMINI_MODELLO")
 
     if config_test:
         app.config.update(config_test)  # sempre prima di init_app
