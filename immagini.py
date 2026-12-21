@@ -3,7 +3,7 @@ import io
 
 from PIL import Image, ImageOps
 
-FORMATI_AMMESSI = ["JPEG", "PNG", "WEBP"]
+FORMATI_AMMESSI = ["JPEG", "MPO", "PNG", "WEBP"]  # MPO = JPEG di alcuni telefoni
 LATO_MASSIMO = 1024
 
 
@@ -15,7 +15,7 @@ def prepara_immagine(dati):
     try:
         immagine = Image.open(io.BytesIO(dati))
         immagine.load()
-    except OSError:
+    except (OSError, Image.DecompressionBombError):  # file rovinato o immagine gigantesca
         raise ValueError("Il file non è un'immagine valida.")
 
     # Controlla il formato

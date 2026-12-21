@@ -50,7 +50,10 @@ def chiama_gemini(foto, mime_type):
     istruzioni = FILE_ISTRUZIONI.read_text(encoding="utf-8")
 
     try:
-        client = genai.Client(api_key=current_app.config["GEMINI_API_KEY"])
+        client = genai.Client(
+            api_key=current_app.config["GEMINI_API_KEY"],
+            http_options=types.HttpOptions(timeout=30000),  # millisecondi: al massimo 30 secondi
+        )
         risposta = client.models.generate_content(
             model=current_app.config["GEMINI_MODELLO"],
             contents=[
