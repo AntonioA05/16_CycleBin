@@ -862,3 +862,34 @@ a.pulsante-tondo {
 .testo-tenue {
   color: var(--testo-tenue);
 }
+
+/* =========================================================
+   8. ATTESA (mentre Gemini analizza la foto)
+   ========================================================= */
+.attesa {
+  position: fixed;
+  inset: 0;                      /* copre tutto lo schermo */
+  z-index: 2000;                 /* sopra anche la barra in basso */
+  display: none;                 /* di base non si vede */
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  background: var(--sfondo);
+  font-size: 18px;
+  font-weight: 700;
+}
+.attesa.visibile {
+  display: flex;
+}
+.attesa i {
+  display: flex;                 /* l'icona gira attorno al suo centro */
+  font-size: 88px;
+  line-height: 1;
+  color: var(--verde);
+  animation: gira 2s linear infinite;
+}
+
+@keyframes gira {
+  to { transform: rotate(360deg); }
+}
