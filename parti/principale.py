@@ -1,8 +1,11 @@
 # Pagine principali: Home, Profilo, Foto
 from datetime import date
-from flask import Blueprint, render_template
+from flask import Blueprint, flash, redirect, render_template, request, url_for
 from flask_login import current_user
 
+from ai_service import ErroreRiconoscimento, riconosci_rifiuto
+from comuni import trova_contenitore
+from immagini import prepara_immagine
 from regole_gioco import info_livello, TAPPE, BADGE
 
 # Il Blueprint di questa parte: "principale" è il suo nome
@@ -182,6 +185,53 @@ def profilo():
     )
 
 
-@principale.route("/foto")
+@principale.route("/foto", methods=["GET", "POST"])
 def foto():
+    if request.method == "POST":
+        return analizza_foto()
     return render_template("foto.html", missione=missione_giornaliera(utente_corrente()))
+
+
+def analizza_foto():
+    """Riconosce l'oggetto nella foto inviata e mostra dove va buttato."""
+    # Il form ha due campi "foto" (Galleria e Scatta): prendo quello compilato
+    file = None
+    for f in request.files.getlist("foto"):
+        if f.filename:
+            file = f
+    if file is None:
+        return torna_a_foto("Scegli o scatta una foto.")
+
+    try:
+        immagine = prepara_immagine(file.read())
+        risultato = riconosci_rifiuto(immagine, "image/jpeg")
+    except ValueError as errore:
+        return torna_a_foto(str(errore))
+    except ErroreRiconoscimento:
+        return torna_a_foto("Il riconoscimento non è disponibile. Riprova tra poco.")
+
+    if not risultato.e_un_rifiuto:
+        return torna_a_foto("Non vedo un oggetto da buttare. Prova con un'altra foto.")
+    if risultato.affidabilita == "bassa":
+        return torna_a_foto("Non riesco a capire bene l'oggetto. Prova con una foto più chiara.")
+    if risultato.categoria == "nessuna":
+        return torna_a_foto(f"Questo oggetto non è ancora supportato: {risultato.oggetto}.")
+
+    comune = utente_corrente().comune
+    return render_template(
+        "risultato.html",
+        risultato=risultato,
+        comune=comune,
+        contenitore=trova_contenitore(comune, risultato.categoria),
+    )
+
+
+def torna_a_foto(messaggio):
+    """Mostra un avviso e riporta alla pagina Foto."""
+    flash(messaggio, "warning")
+    return redirect(url_for("principale.foto"))
+
+
+@principale.app_errorhandler(413)
+def foto_troppo_grande(errore):
+    return torna_a_foto("La foto è troppo grande: il massimo è 10 MB.")
