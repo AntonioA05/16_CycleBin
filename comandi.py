@@ -2,7 +2,8 @@ import click
 from werkzeug.security import generate_password_hash
 
 from estensioni import db
-from models import Utente, Scansione, BadgeOttenuto, Domanda
+from models import Utente, Scansione, BadgeOttenuto, Domanda, RegolaComune
+from dati_comuni import REGOLE_COMUNI
 from dati_finti import utente as utente_finto
 
 
@@ -134,6 +135,15 @@ def crea_db():
         ),
     ]
     db.session.add_all(domande)
+
+    # 6. Regole dei comuni: una riga per ogni coppia comune + categoria
+    for comune, regole in REGOLE_COMUNI.items():
+        for categoria, contenitore in regole.items():
+            db.session.add(RegolaComune(
+                comune=comune,
+                categoria=categoria,
+                contenitore=contenitore,
+            ))
 
     db.session.commit()
     click.echo("Database creato e popolato con successo!")

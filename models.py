@@ -80,3 +80,16 @@ class Domanda(db.Model):
     spiegazione = db.Column(db.Text, nullable=False)
     tappa = db.Column(db.Integer, nullable=True)
     attiva = db.Column(db.Boolean, default=True, nullable=False)
+
+
+class RegolaComune(db.Model):
+    """Dice in quale contenitore va una categoria di rifiuti in un certo comune."""
+    __tablename__ = "regola_comune"
+    __table_args__ = (
+        db.UniqueConstraint("comune", "categoria", name="uq_comune_categoria"),
+    )
+
+    id = db.Column(db.Integer, primary_key=True)
+    comune = db.Column(db.String(60), nullable=False)
+    categoria = db.Column(db.String(30), nullable=False)
+    contenitore = db.Column(db.String(60), nullable=False)
