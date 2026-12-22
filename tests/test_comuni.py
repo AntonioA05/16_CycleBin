@@ -1,4 +1,4 @@
-from comuni import trova_contenitore
+from servizi.comuni import trova_contenitore
 from estensioni import db
 from models import RegolaComune
 

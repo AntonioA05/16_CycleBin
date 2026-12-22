@@ -882,14 +882,17 @@ a.pulsante-tondo {
 .attesa.visibile {
   display: flex;
 }
-.attesa i {
-  display: flex;                 /* l'icona gira attorno al suo centro */
-  font-size: 88px;
-  line-height: 1;
-  color: var(--verde);
-  animation: gira 2s linear infinite;
+/* Simbolo del riciclo: il triangolo sta fermo, le frecce scorrono (animazione in foto.html) */
+.riciclo {
+  width: 150px;
+  overflow: visible;             /* le punte escono un po' dal riquadro */
 }
-
-@keyframes gira {
-  to { transform: rotate(360deg); }
+.riciclo .linea {
+  fill: none;
+  stroke: var(--verde);
+  stroke-width: 11;              /* spessore delle frecce */
+  stroke-dasharray: 60 40;       /* 60 pieno, 40 vuoto: ripetuto 3 volte = 3 frecce */
+}
+.riciclo .punta {
+  fill: var(--verde);
 }

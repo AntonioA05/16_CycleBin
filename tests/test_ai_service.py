@@ -1,4 +1,4 @@
-from ai_service import riconosci_rifiuto
+from servizi.ai_service import riconosci_rifiuto
 
 
 # "app" è la fixture di conftest.py: crea un'app di prova con l'IA finta sempre accesa,

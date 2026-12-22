@@ -37,6 +37,7 @@ CASI DUBBI
 - Carta o cartone su cui si vedono unto o resti di cibo (per esempio il cartone della pizza): organico. Se è pulito, o lo sporco non si vede, resta carta.
 - Carta sporca di altro (vernice, detersivo): indifferenziato.
 - Contenitore pieno: valuta il contenitore, non il contenuto (una bottiglia d'olio conta come bottiglia). Fanno eccezione i farmaci e la vernice: se il medicinale c'è ancora la categoria è farmaci, se c'è vernice è nessuna.
+- Lo stesso oggetto può essere di materiali diversi: non dedurre il materiale dal tipo di oggetto. Guarda trasparenza, spessore, riflessi, pieghe, bordi e simboli stampati. Se resta il dubbio tra due materiali, l'affidabilità non può essere alta.
 
 AFFIDABILITÀ
 Non indica quanto ti senti sicuro: dipende da ciò che si vede nella foto. Controlla nell'ordine e fermati alla prima che vale.

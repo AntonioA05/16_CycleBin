@@ -3,7 +3,7 @@ from werkzeug.security import generate_password_hash
 
 from estensioni import db
 from models import Utente, Scansione, BadgeOttenuto, Domanda, RegolaComune
-from dati_comuni import REGOLE_COMUNI
+from servizi.dati_comuni import REGOLE_COMUNI
 from dati_finti import utente as utente_finto
 
 

@@ -1,4 +1,4 @@
-# Test di immagini.py: controllano che prepara_immagine rimpicciolisca le foto
+# Test di servizi/immagini.py: controllano che prepara_immagine rimpicciolisca le foto
 # e rifiuti i file che non vanno bene.
 #
 # Ogni test segue sempre lo stesso schema:
@@ -12,7 +12,7 @@ import io
 import pytest
 from PIL import Image
 
-from immagini import prepara_immagine
+from servizi.immagini import prepara_immagine
 
 
 # --- Funzioni di aiuto (non sono test: non iniziano con "test_") ---

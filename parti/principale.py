@@ -3,9 +3,9 @@ from datetime import date
 from flask import Blueprint, flash, redirect, render_template, request, url_for
 from flask_login import current_user
 
-from ai_service import ErroreRiconoscimento, riconosci_rifiuto
-from comuni import trova_contenitore
-from immagini import prepara_immagine
+from servizi.ai_service import ErroreRiconoscimento, riconosci_rifiuto
+from servizi.comuni import trova_contenitore
+from servizi.immagini import prepara_immagine
 from regole_gioco import info_livello, TAPPE, BADGE
 
 # Il Blueprint di questa parte: "principale" è il suo nome
