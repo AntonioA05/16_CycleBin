@@ -1,5 +1,7 @@
-# Preparazione delle foto prima del riconoscimento: controllo e riduzione
+# Foto: controllo e riduzione prima del riconoscimento, poi salvataggio su disco
 import io
+import os
+import uuid
 
 from PIL import Image, ImageOps
 
@@ -31,3 +33,13 @@ def prepara_immagine(dati):
     uscita = io.BytesIO()
     immagine.save(uscita, "JPEG", quality=85)
     return uscita.getvalue()
+
+
+def salva_foto(dati, cartella):
+    """Salva la foto nella cartella con un nome casuale e restituisce il nome."""
+    nome = uuid.uuid4().hex + ".jpg"
+
+    with open(os.path.join(cartella, nome), "wb") as file:  # wb = scrivi byte
+        file.write(dati)
+
+    return nome

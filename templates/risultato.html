@@ -13,11 +13,11 @@
         <div class="testata-card">
             <span class="icona-sezione colore-blu"><i class="bi bi-search"></i></span>
             <div>
-                <h2 class="titolo-sezione">{{ risultato.oggetto }}</h2>
-                <div class="sottotitolo-card">{{ risultato.materiale }}</div>
+                <h2 class="titolo-sezione">{{ scansione.oggetto }}</h2>
+                <div class="sottotitolo-card">{{ scansione.materiale }}</div>
             </div>
         </div>
-        <p class="mb-0">{{ risultato.consiglio }}</p>
+        <p class="mb-0">{{ scansione.spiegazione }}</p>
     </section>
 
     <!-- Contenitore: arriva dalle regole del comune, non dall'IA -->
@@ -25,20 +25,11 @@
         <div class="testata-card mb-0">
             <span class="icona-sezione colore-verde"><i class="bi bi-trash3"></i></span>
             <div>
-                <div class="sottotitolo-card">Dove si butta a {{ comune }}</div>
-                {% if contenitore %}
-                    <h2 class="titolo-sezione">{{ contenitore }}</h2>
-                {% else %}
-                    <h2 class="titolo-sezione">Regola non disponibile</h2>
-                    <div class="sottotitolo-card">Chiedi al gestore dei rifiuti del tuo comune.</div>
-                {% endif %}
+                <div class="sottotitolo-card">Dove si butta</div>
+                <h2 class="titolo-sezione">{{ scansione.bidone }}</h2>
             </div>
         </div>
     </section>
-
-    {% if risultato.affidabilita == "media" %}
-        <p class="testo-tenue small mt-3">Non sono del tutto sicuro: controlla che l'oggetto sia giusto.</p>
-    {% endif %}
 
     <a href="{{ url_for('principale.foto') }}" class="pulsante-verde mt-4">Analizza un'altra foto</a>
 

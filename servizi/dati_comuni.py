@@ -21,7 +21,7 @@ REGOLE_COMUNI = {
     "Gioia del Colle": {
         "organico": "Organico",
         "carta": "Carta",
-        # bicchieri_carta: regola non trovata nelle fonti ufficiali
+        "bicchieri_carta": "Carta",  # scelta nostra: le fonti la escludono solo se restano avanzi
         "cartoni_bevande": "Carta",
         "plastica": "Plastica e metalli",
         "vetro": "Vetro",
