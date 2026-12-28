@@ -42,16 +42,16 @@
         <span class="puntino {% if puntino.spento %}spento{% endif %}" style="left: {{ puntino.left }}%; top: {{ puntino.top }}px"></span>
       {% endfor %}
 
-      <!-- Tappe (DA FARE: link con url_for verso la pagina della tappa) -->
+      <!-- Tappe: quelle bloccate non hanno il link -->
       {% for tappa in tappe %}
-        <a {% if tappa.stato != 'bloccata' %}href="#"{% endif %} id="tappa-{{ tappa.numero }}" class="tappa {{ tappa.stato }}" style="left: {{ tappa.left }}%; top: {{ tappa.top }}px">
+        <a {% if tappa.stato != 'bloccata' %}href="{{ url_for('gioco.tappa', numero=tappa.numero) }}"{% endif %} id="tappa-{{ tappa.numero }}" class="tappa {{ tappa.stato }}" style="left: {{ tappa.left }}%; top: {{ tappa.top }}px">
           <span class="cerchio">{{ tappa.numero }}</span>
           <span class="nome">{{ tappa.nome }}</span>
         </a>
 
         {% if tappa.stato == 'attuale' %}
           <!-- Invito accanto alla tappa attuale -->
-          <a href="#" class="invito" style="left: {{ tappa.left + 12 }}%; top: {{ tappa.top + 16 }}px">
+          <a href="{{ url_for('gioco.tappa', numero=tappa.numero) }}" class="invito" style="left: {{ tappa.left + 12 }}%; top: {{ tappa.top + 16 }}px">
             <strong>Inizia qui</strong>
             <span>{{ tappa.invito }}</span>
           </a>
