@@ -1,8 +1,13 @@
 # Pagine principali: Home, Profilo, Foto
 from datetime import date
-from flask import Blueprint, render_template
+from flask import Blueprint, abort, current_app, flash, redirect, render_template, request, url_for
 from flask_login import current_user
 
+from estensioni import db
+from models import Scansione
+from servizi.ai_service import ErroreRiconoscimento, riconosci_rifiuto
+from servizi.comuni import trova_contenitore
+from servizi.immagini import prepara_immagine, salva_foto
 from regole_gioco import info_livello, TAPPE, BADGE
 
 # Il Blueprint di questa parte: "principale" è il suo nome
@@ -182,6 +187,76 @@ def profilo():
     )
 
 
-@principale.route("/foto")
+@principale.route("/foto", methods=["GET", "POST"])
 def foto():
+    if request.method == "POST":
+        return analizza_foto()
     return render_template("foto.html", missione=missione_giornaliera(utente_corrente()))
+
+
+def analizza_foto():
+    """Riconosce l'oggetto nella foto inviata, salva la scansione e apre il risultato."""
+    # Il form ha due campi "foto" (Galleria e Scatta): prendo quello compilato
+    file = None
+    for f in request.files.getlist("foto"):
+        if f.filename:
+            file = f
+    if file is None:
+        return torna_a_foto("Scegli o scatta una foto.")
+
+    try:
+        immagine = prepara_immagine(file.read())
+        risultato = riconosci_rifiuto(immagine, "image/jpeg")
+    except ValueError as errore:
+        return torna_a_foto(str(errore))
+    except ErroreRiconoscimento:
+        return torna_a_foto("Il riconoscimento non è disponibile. Riprova tra poco.")
+
+    if not risultato.e_un_rifiuto:
+        return torna_a_foto("Non vedo un oggetto da buttare. Prova con un'altra foto.")
+    if risultato.affidabilita == "bassa":
+        return torna_a_foto("Non riesco a capire bene l'oggetto. Prova con una foto più chiara.")
+    if risultato.categoria == "nessuna":
+        return torna_a_foto(f"Questo oggetto non è ancora supportato: {risultato.oggetto}.")
+
+    contenitore = trova_contenitore(utente_corrente().comune, risultato.categoria)
+    if contenitore is None:
+        return torna_a_foto(f"Nel tuo comune manca la regola per questo oggetto: {risultato.oggetto}.")
+
+    # Tutto a posto: solo ora salvo la foto su disco e la scansione nel database
+    nome_foto = salva_foto(immagine, current_app.config["CARTELLA_FOTO"])
+    scansione = Scansione(
+        utente_id=utente_corrente().id,
+        percorso_foto="uploads/" + nome_foto,
+        oggetto=risultato.oggetto,
+        materiale=risultato.materiale,
+        categoria=risultato.categoria,
+        bidone=contenitore,
+        spiegazione=risultato.consiglio,
+    )
+    db.session.add(scansione)
+    db.session.commit()
+
+    if risultato.affidabilita == "media":
+        flash("Non sono del tutto sicuro: controlla che l'oggetto sia giusto.", "info")
+    return redirect(url_for("principale.risultato", id_scansione=scansione.id))
+
+
+def torna_a_foto(messaggio):
+    """Mostra un avviso e riporta alla pagina Foto."""
+    flash(messaggio, "warning")
+    return redirect(url_for("principale.foto"))
+
+
+@principale.route("/scansione/<int:id_scansione>")
+def risultato(id_scansione):
+    """Mostra una scansione salvata, solo al suo proprietario."""
+    scansione = db.session.get(Scansione, id_scansione)
+    if scansione is None or scansione.utente_id != utente_corrente().id:
+        abort(404)
+    return render_template("risultato.html", scansione=scansione)
+
+
+@principale.app_errorhandler(413)
+def foto_troppo_grande(errore):
+    return torna_a_foto("La foto è troppo grande: il massimo è 10 MB.")

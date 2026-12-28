@@ -37,7 +37,7 @@ def nuovo_utente():
 def test_aggiorna_progressi_assegna_badge_una_volta_sola(app):
     utente = nuovo_utente()
     db.session.add(Scansione(utente_id=utente.id, percorso_foto="uploads/a.jpg",
-                             oggetto="Bottiglia", materiale="plastica",
+                             oggetto="Bottiglia", materiale="plastica", categoria="plastica",
                              bidone="Plastica", spiegazione="ok"))
     db.session.commit()
 

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block titolo %}Risultato{% endblock %}
+
+{% block contenuto %}
+
+    <header class="intestazione">
+        <h1 class="titolo-pagina">Ecco dove va!</h1>
+    </header>
+
+    <!-- Oggetto riconosciuto dall'IA -->
+    <section class="riquadro card-account mt-4">
+        <div class="testata-card">
+            <span class="icona-sezione colore-blu"><i class="bi bi-search"></i></span>
+            <div>
+                <h2 class="titolo-sezione">{{ scansione.oggetto }}</h2>
+                <div class="sottotitolo-card">{{ scansione.materiale }}</div>
+            </div>
+        </div>
+        <p class="mb-0">{{ scansione.spiegazione }}</p>
+    </section>
+
+    <!-- Contenitore: arriva dalle regole del comune, non dall'IA -->
+    <section class="riquadro card-account mt-3">
+        <div class="testata-card mb-0">
+            <span class="icona-sezione colore-verde"><i class="bi bi-trash3"></i></span>
+            <div>
+                <div class="sottotitolo-card">Dove si butta</div>
+                <h2 class="titolo-sezione">{{ scansione.bidone }}</h2>
+            </div>
+        </div>
+    </section>
+
+    <a href="{{ url_for('principale.foto') }}" class="pulsante-verde mt-4">Analizza un'altra foto</a>
+
+{% endblock %}

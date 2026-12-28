@@ -38,6 +38,7 @@ class Scansione(db.Model):
     percorso_foto = db.Column(db.String(200), nullable=False)
     oggetto = db.Column(db.String(100), nullable=False)
     materiale = db.Column(db.String(50), nullable=False)
+    categoria = db.Column(db.String(30), nullable=False)  # stessi codici di RegolaComune
     bidone = db.Column(db.String(50), nullable=False)
     spiegazione = db.Column(db.Text, nullable=False)
     data = db.Column(db.DateTime, default=datetime.now, nullable=False)
@@ -80,3 +81,16 @@ class Domanda(db.Model):
     spiegazione = db.Column(db.Text, nullable=False)
     tappa = db.Column(db.Integer, nullable=True)
     attiva = db.Column(db.Boolean, default=True, nullable=False)
+
+
+class RegolaComune(db.Model):
+    """Dice in quale contenitore va una categoria di rifiuti in un certo comune."""
+    __tablename__ = "regola_comune"
+    __table_args__ = (
+        db.UniqueConstraint("comune", "categoria", name="uq_comune_categoria"),
+    )
+
+    id = db.Column(db.Integer, primary_key=True)
+    comune = db.Column(db.String(60), nullable=False)
+    categoria = db.Column(db.String(30), nullable=False)
+    contenitore = db.Column(db.String(60), nullable=False)

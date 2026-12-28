@@ -2,7 +2,8 @@ import click
 from werkzeug.security import generate_password_hash
 
 from estensioni import db
-from models import Utente, Scansione, BadgeOttenuto, Domanda
+from models import Utente, Scansione, BadgeOttenuto, Domanda, RegolaComune
+from servizi.dati_comuni import REGOLE_COMUNI
 from dati_finti import utente as utente_finto
 
 
@@ -46,7 +47,8 @@ def crea_db():
             utente_id=prova.id,
             percorso_foto="uploads/esempio_bottiglia.jpg",
             oggetto="Bottiglia d'acqua in PET",
-            materiale="plastica",
+            materiale="Plastica",
+            categoria="plastica",
             bidone="Plastica",
             spiegazione="Svuotala, schiacciala per il lungo e richiudi il tappo prima di buttarla nella plastica.",
         ),
@@ -54,7 +56,8 @@ def crea_db():
             utente_id=prova.id,
             percorso_foto="uploads/esempio_scatola.jpg",
             oggetto="Scatola di pasta in cartoncino",
-            materiale="carta",
+            materiale="Carta",
+            categoria="carta",
             bidone="Carta e cartone",
             spiegazione="Rimuovi eventuali finestrelle in plastica e appiattisci la scatola prima di gettarla nella carta.",
         ),
@@ -62,7 +65,8 @@ def crea_db():
             utente_id=prova.id,
             percorso_foto="uploads/esempio_barattolo.jpg",
             oggetto="Barattolo di marmellata",
-            materiale="vetro",
+            materiale="Vetro",
+            categoria="vetro",
             bidone="Vetro",
             spiegazione="Svuotalo bene dai residui; il coperchio in metallo va separato dal barattolo.",
         ),
@@ -78,7 +82,7 @@ def crea_db():
     db.session.add_all(badge)
 
     # 5. Domande per i quiz: 3 per ognuna delle 8 tappe.
-    # materiale usa i codici: carta, plastica, vetro, organico, metalli, raee.
+    # materiale usa i codici: carta, plastica, vetro, organico, metalli, raee, pile.
     # Le stesse domande si usano anche dopo la foto (scelte per materiale).
     righe = [
         (1, 'carta', 'Dove va la parte unta di un cartone della pizza?', ['Carta e cartone', 'Organico', 'Plastica', 'Indifferenziato'], 1,
@@ -107,7 +111,7 @@ def crea_db():
          'La plastica normale non si degrada e rovina il compost: servono sacchetti compostabili o di carta.'),
         (5, 'metalli', 'Dove va una lattina di alluminio vuota?', ['Vetro', 'Carta e cartone', 'Metalli', 'Organico'], 2,
          "L'alluminio è un metallo e si ricicla quasi all'infinito."),
-        (5, 'raee', 'Dove si porta una pila esaurita?', ['Indifferenziato', 'Organico', 'Nei punti di raccolta (negozi o centro di raccolta)', 'Metalli'], 2,
+        (5, 'pile', 'Dove si porta una pila esaurita?', ['Indifferenziato', 'Organico', 'Nei punti di raccolta (negozi o centro di raccolta)', 'Metalli'], 2,
          'Le pile contengono sostanze inquinanti: vanno consegnate ai punti di raccolta, mai nei bidoni di casa.'),
         (5, 'raee', 'Dove si porta un vecchio cellulare?', ['Indifferenziato', 'Plastica', 'Centro di raccolta o negozio che lo ritira', 'Metalli'], 2,
          'Gli apparecchi elettronici (RAEE) contengono materiali preziosi e inquinanti: hanno una raccolta a parte.'),
@@ -136,6 +140,15 @@ def crea_db():
         for t, m, testo, opzioni, giusta, spiegazione in righe
     ]
     db.session.add_all(domande)
+
+    # 6. Regole dei comuni: una riga per ogni coppia comune + categoria
+    for comune, regole in REGOLE_COMUNI.items():
+        for categoria, contenitore in regole.items():
+            db.session.add(RegolaComune(
+                comune=comune,
+                categoria=categoria,
+                contenitore=contenitore,
+            ))
 
     db.session.commit()
     click.echo("Database creato e popolato con successo!")
