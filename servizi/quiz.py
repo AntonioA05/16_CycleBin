@@ -45,3 +45,9 @@ def scegli_domande(categoria, quante):
 def domande_della_tappa(numero):
     """Domande fisse di una tappa del percorso, decise da noi in comandi.py."""
     return Domanda.query.filter_by(tappa=numero, attiva=True).all()
+
+
+def mescola_opzioni(domande):
+    """Prepara le domande per la pagina, con le opzioni in ordine casuale e senza la soluzione."""
+    return [{"id": d.id, "testo": d.testo, "opzioni": random.sample(d.opzioni, len(d.opzioni))}
+            for d in domande]

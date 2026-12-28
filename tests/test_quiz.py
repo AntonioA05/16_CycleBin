@@ -1,3 +1,7 @@
+from werkzeug.security import generate_password_hash
+
+from estensioni import db
+from models import Domanda, Utente
 from servizi.quiz import calcola_xp, conta_corrette, crea_opzioni
 
 
@@ -24,3 +28,23 @@ def test_crea_opzioni():
     assert len(opzioni) == 4
     assert len(set(opzioni)) == 4   # nessun doppione
     assert "Vetro" in opzioni
+
+
+def test_superare_una_tappa_sblocca_la_prossima(client):
+    utente = Utente(nome="Mario", email="mario@cyclebin.it", comune="Bari",
+                    password_hash=generate_password_hash("password123"))
+    domande = [Domanda(testo="Domanda", materiale="carta", tappa=1, opzioni=["Sì", "No"],
+                       indice_corretta=0, spiegazione="Perché sì.") for _ in range(3)]
+    db.session.add_all([utente] + domande)
+    db.session.commit()
+    client.post("/login", data={"email": "mario@cyclebin.it", "password": "password123"})
+
+    # La tappa 2 è ancora bloccata
+    assert client.get("/tappa/2").status_code == 404
+
+    # Tutte sbagliate: resta alla 1. Tutte giuste: passa alla 2
+    client.post("/tappa/1", data={f"domanda_{d.id}": "No" for d in domande})
+    assert utente.tappa_attuale == 1
+    client.post("/tappa/1", data={f"domanda_{d.id}": "Sì" for d in domande})
+    assert utente.tappa_attuale == 2
+    assert utente.xp == 35

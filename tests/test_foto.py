@@ -44,7 +44,9 @@ def invia(client, dati):
 def collegato(app, client, tmp_path):
     """Client già collegato, con una regola per Bari e le foto in una cartella temporanea."""
     app.config["CARTELLA_FOTO"] = str(tmp_path)
-    db.session.add(RegolaComune(comune="Bari", categoria="plastica", contenitore="Plastica e metalli"))
+    for categoria, contenitore in [("plastica", "Plastica e metalli"), ("vetro", "Vetro"),
+                                   ("carta", "Carta"), ("organico", "Organico")]:
+        db.session.add(RegolaComune(comune="Bari", categoria=categoria, contenitore=contenitore))
     crea_utente("mario@cyclebin.it")
     fai_login(client, "mario@cyclebin.it")
     return client
@@ -53,8 +55,8 @@ def collegato(app, client, tmp_path):
 def test_foto_riconosciuta_viene_salvata(collegato, tmp_path):
     pagina = invia(collegato, crea_foto())
 
-    # La pagina mostra il contenitore
-    assert "Plastica e metalli" in pagina
+    # Dopo la foto si apre il quiz
+    assert "Dove lo butteresti?" in pagina
 
     # Nel database c'è la scansione, con i dati dell'IA e il contenitore del comune
     scansione = Scansione.query.one()
@@ -75,3 +77,13 @@ def test_non_si_vede_la_scansione_di_un_altro_utente(collegato):
     collegato.get("/logout")
     fai_login(collegato, "giulia@cyclebin.it")
     assert collegato.get(indirizzo).status_code == 404
+
+
+def test_il_quiz_da_xp_una_volta_sola(collegato):
+    invia(collegato, crea_foto())
+    scansione = Scansione.query.one()
+
+    for _ in range(2):  # la seconda volta non deve dare altri XP
+        collegato.post(f"/quiz/{scansione.id}", data={"contenitore": "Plastica e metalli"})
+
+    assert scansione.utente.xp == 15  # una sola domanda, giusta: 10 + 5

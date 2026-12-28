@@ -195,7 +195,7 @@ def foto():
 
 
 def analizza_foto():
-    """Riconosce l'oggetto nella foto inviata, salva la scansione e apre il risultato."""
+    """Riconosce l'oggetto nella foto inviata, salva la scansione e apre il quiz."""
     # Il form ha due campi "foto" (Galleria e Scatta): prendo quello compilato
     file = None
     for f in request.files.getlist("foto"):
@@ -239,7 +239,7 @@ def analizza_foto():
 
     if risultato.affidabilita == "media":
         flash("Non sono del tutto sicuro: controlla che l'oggetto sia giusto.", "info")
-    return redirect(url_for("principale.risultato", id_scansione=scansione.id))
+    return redirect(url_for("gioco.quiz", id_scansione=scansione.id))
 
 
 def torna_a_foto(messaggio):
