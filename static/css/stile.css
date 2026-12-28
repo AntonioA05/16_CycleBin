@@ -862,3 +862,37 @@ a.pulsante-tondo {
 .testo-tenue {
   color: var(--testo-tenue);
 }
+
+/* =========================================================
+   8. ATTESA (mentre Gemini analizza la foto)
+   ========================================================= */
+.attesa {
+  position: fixed;
+  inset: 0;                      /* copre tutto lo schermo */
+  z-index: 2000;                 /* sopra anche la barra in basso */
+  display: none;                 /* di base non si vede */
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  background: var(--sfondo);
+  font-size: 18px;
+  font-weight: 700;
+}
+.attesa.visibile {
+  display: flex;
+}
+/* Simbolo del riciclo: il triangolo sta fermo, le frecce scorrono (animazione in foto.html) */
+.riciclo {
+  width: 150px;
+  overflow: visible;             /* le punte escono un po' dal riquadro */
+}
+.riciclo .linea {
+  fill: none;
+  stroke: var(--verde);
+  stroke-width: 11;              /* spessore delle frecce */
+  stroke-dasharray: 60 40;       /* 60 pieno, 40 vuoto: ripetuto 3 volte = 3 frecce */
+}
+.riciclo .punta {
+  fill: var(--verde);
+}

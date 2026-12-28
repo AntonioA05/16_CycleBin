@@ -24,3 +24,19 @@ inputGalleria.addEventListener("change", function () {
 inputScatta.addEventListener("change", function () {
   mostraAnteprima(inputScatta, inputGalleria);
 });
+
+// Attesa: quando si preme Analizza copre la pagina e blocca il tasto
+const attesa = document.getElementById("attesa");
+const form = document.querySelector(".tasti-foto");
+const tastoAnalizza = document.querySelector(".pulsante-analizza");
+
+form.addEventListener("submit", function () {
+  attesa.classList.add("visibile");
+  tastoAnalizza.disabled = true;       // niente doppio invio
+});
+
+// Se l'utente torna indietro con il browser, la pagina deve essere di nuovo usabile
+window.addEventListener("pageshow", function () {
+  attesa.classList.remove("visibile");
+  tastoAnalizza.disabled = false;
+});

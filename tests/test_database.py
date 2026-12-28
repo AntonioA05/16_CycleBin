@@ -50,6 +50,7 @@ def test_scansione_compare_tra_quelle_dell_utente(app):
         percorso_foto="uploads/prova.jpg",
         oggetto="Bottiglia",
         materiale="Plastica",
+        categoria="plastica",
         bidone="Plastica",
         spiegazione="Va nella plastica.",
     ))
@@ -82,6 +83,7 @@ def test_cancellando_l_utente_si_cancellano_scansioni_e_badge(app):
         percorso_foto="uploads/prova.jpg",
         oggetto="Bottiglia",
         materiale="Plastica",
+        categoria="plastica",
         bidone="Plastica",
         spiegazione="Va nella plastica.",
     ))
