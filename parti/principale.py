@@ -175,6 +175,10 @@ def profilo():
     utente_completo = completa_utente(utente_per_template(utente))
     percentuale_xp, xp_fatti, xp_livello, xp_mancanti = calcola_barra_xp(utente_completo)
 
+    # Le ultime 5 scansioni, dalla più recente
+    ultime_scansioni = (Scansione.query.filter_by(utente_id=utente.id)
+                        .order_by(Scansione.data.desc()).limit(5).all())
+
     return render_template(
         "profilo.html",
         utente=utente_completo,
@@ -184,6 +188,7 @@ def profilo():
         xp_mancanti=xp_mancanti,
         colore_fiamma=colore_fiamma(utente_completo["giorni_di_fila"]),
         badge_ottenuti=badge_per_template(utente),
+        ultime_scansioni=ultime_scansioni,
     )
 
 
