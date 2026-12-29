@@ -87,6 +87,22 @@
         {% endfor %}
       </div>
     </section>
+
+    <!-- Ultime scansioni: si apre il risultato, oppure il quiz se non è ancora stato fatto -->
+    {% if ultime_scansioni %}
+    <section class="mt-4">
+      <h2 class="titolo-sezione mb-3">Le tue scansioni</h2>
+      {% for scansione in ultime_scansioni %}
+        <a href="{{ url_for('gioco.quiz', id_scansione=scansione.id) }}" class="riquadro riga-scansione">
+          <img src="{{ url_for('static', filename=scansione.percorso_foto) }}" alt="" class="foto-scansione">
+          <div>
+            <strong>{{ scansione.oggetto }}</strong>
+            <div class="sottotitolo-card">{{ scansione.data.strftime('%d/%m/%Y') }}</div>
+          </div>
+        </a>
+      {% endfor %}
+    </section>
+    {% endif %}
 {% endblock %}
 
 {% block script %}
