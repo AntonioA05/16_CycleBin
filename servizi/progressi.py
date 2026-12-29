@@ -5,7 +5,7 @@ from datetime import date, timedelta
 
 from estensioni import db
 from models import BadgeOttenuto, RisultatoQuiz
-from regole_gioco import info_livello
+from servizi.regole_gioco import info_livello
 
 
 def badge_raggiunti(scansioni, giorni_di_fila, quiz_perfetti, xp):

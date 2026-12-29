@@ -6,7 +6,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 from estensioni import db, login_manager
 from models import Utente
-from regole_gioco import info_livello
+from servizi.regole_gioco import info_livello
 
 account = Blueprint("account", __name__)
 

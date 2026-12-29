@@ -8,7 +8,7 @@ from models import Scansione
 from servizi.ai_service import ErroreRiconoscimento, riconosci_rifiuto
 from servizi.comuni import trova_contenitore
 from servizi.immagini import prepara_immagine, salva_foto
-from regole_gioco import info_livello, TAPPE, BADGE
+from servizi.regole_gioco import info_livello, TAPPE, BADGE
 
 # Il Blueprint di questa parte: "principale" è il suo nome
 principale = Blueprint("principale", __name__)

@@ -4,7 +4,6 @@ from werkzeug.security import generate_password_hash
 from estensioni import db
 from models import Utente, Scansione, BadgeOttenuto, Domanda, RegolaComune
 from servizi.dati_comuni import REGOLE_COMUNI
-from dati_finti import utente as utente_finto
 
 
 @click.command("crea-db")
@@ -13,18 +12,17 @@ def crea_db():
     db.drop_all()
     db.create_all()
 
-    # 1. Utente di prova (stessi dati di dati_finti.py)
+    # 1. Utente di prova
     prova = Utente(
         email="prova@cyclebin.it",
         password_hash=generate_password_hash("prova1234"),
-        nome=utente_finto["nome"],
+        nome="Luca",
         comune="Bari",
-        avatar=utente_finto["avatar"],
-        xp=utente_finto["xp"],
-        giorni_di_fila=utente_finto["giorni_di_fila"],
-        tappa_attuale=utente_finto["tappa_attuale"],
+        xp=1300,
+        giorni_di_fila=3,
+        tappa_attuale=3,
         # 92 corrette su 100: il Profilo mostra 92%
-        risposte_corrette=utente_finto["risposte_corrette"],
+        risposte_corrette=92,
         risposte_totali=100,
         is_admin=False,
     )

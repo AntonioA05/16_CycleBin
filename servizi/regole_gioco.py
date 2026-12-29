@@ -1,7 +1,7 @@
 # Regole del gioco: uguali per tutti gli utenti, le decidiamo noi.
 # NON vanno nel database: per ogni utente salviamo solo i suoi XP totali,
 # e da quelli ricaviamo livello, nome e barra.
-# Nomi e soglie sono PROVVISORI.e
+# Nomi e soglie sono PROVVISORI.
 
 # xp_minimi = XP TOTALI che servono per essere a quel livello (non il costo del singolo livello).
 # La lista deve essere ordinata con xp_minimi crescenti.

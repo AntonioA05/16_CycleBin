@@ -4,8 +4,8 @@ from flask_login import current_user
 
 from estensioni import db
 from models import Domanda, RegolaComune, RisultatoQuiz, Scansione
-from progressi import aggiorna_progressi
-from regole_gioco import BADGE, TAPPE
+from servizi.progressi import aggiorna_progressi
+from servizi.regole_gioco import BADGE, TAPPE
 from servizi.quiz import (calcola_xp, conta_corrette, crea_opzioni, domande_della_tappa,
                           mescola_opzioni, scegli_domande)
 
