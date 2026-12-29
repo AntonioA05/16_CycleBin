@@ -88,7 +88,31 @@ flask run --debug --host=0.0.0.0 --port=5001
 Poi apri <http://localhost:5001>. Con `--host=0.0.0.0` l'app è raggiungibile anche dal telefono, se è collegato alla stessa rete Wi-Fi, all'indirizzo `http://<indirizzo-del-computer>:5001`.
 
 Per fermarla: **Ctrl+C**.
+## Avvio con Docker
 
+In alternativa all'installazione manuale si può usare Docker: serve solo [Docker Desktop](https://www.docker.com/products/docker-desktop/), senza installare Python né le librerie.
+
+1. Crea il file `.env` come descritto sopra (`Copy-Item .env.example .env`) e compila `SECRET_KEY`.
+2. Dalla cartella del progetto lancia:
+
+```powershell
+docker compose up --build
+```
+
+3. Apri <http://localhost:5001>.
+
+Al primo avvio il database viene creato con i dati di prova. Agli avvii successivi si riusa quello esistente, senza cancellarlo. Database e foto caricate restano nelle cartelle `instance/` e `static/uploads/` del computer, quindi non si perdono quando il container viene fermato o ricreato.
+
+| Comando | Cosa fa |
+|---|---|
+| `docker compose up --build` | Costruisce l'immagine e avvia l'app |
+| `docker compose up -d` | Avvia l'app in background |
+| `docker compose logs -f cyclebin` | Mostra i messaggi dell'app in tempo reale |
+| `docker compose down` | Ferma e rimuove il container (database e foto restano) |
+
+Per riportare il database ai dati di prova: ferma l'app, cancella il file `instance/cyclebin.db` e riavvia.
+
+Nel container l'app gira con il server di sviluppo di Flask: va bene per la demo e per la consegna, non per un uso in produzione.
 ## Test
 
 ```powershell
@@ -114,8 +138,10 @@ Progetto_Software_Eng/
 ├── templates/          le pagine HTML
 ├── static/             CSS, immagini, JavaScript e foto caricate
 ├── instance/           il database (non va su Git)
-└── tests/              i test automatici
-```
+├── tests/              i test automatici
+├── Dockerfile          come si costruisce l'immagine Docker
+├── docker-compose.yml  come si avvia l'app con Docker
+└── .dockerignore       file che Docker non deve copiare nell'immagine
 
 ## Database
 

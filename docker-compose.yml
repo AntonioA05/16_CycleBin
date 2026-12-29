@@ -1,0 +1,14 @@
+services:
+  cyclebin:
+    build: .
+    ports:
+      - "5001:5001"
+    # I segreti non stanno nell'immagine: si leggono dal file .env
+    env_file:
+      - .env
+    # Database e foto restano sul computer, così non si perdono
+    # quando il container viene fermato o ricreato
+    volumes:
+      - ./instance:/app/instance
+      - ./static/uploads:/app/static/uploads
+    restart: unless-stopped
