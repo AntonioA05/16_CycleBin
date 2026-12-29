@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block titolo %}Quiz{% endblock %}
+
+{% block contenuto %}
+
+    <header class="intestazione">
+        <h1 class="titolo-pagina">{{ titolo or "Mettiti alla prova" }}</h1>
+    </header>
+
+    <!-- Avanzamento: numero e barra li aggiorna quiz.js -->
+    <p class="mt-3 mb-0 testo-tenue" id="contatore"></p>
+    <div class="barra-xp"><div class="riempimento" id="avanzamento" style="width: 0%"></div></div>
+
+    <form method="post">
+
+        <!-- Domanda sul contenitore: solo nel quiz dopo la foto -->
+        {% if scansione %}
+        <section class="riquadro card-account mt-4 domanda">
+            <div class="sottotitolo-card">Hai fotografato: {{ scansione.oggetto }}</div>
+            <h2 class="titolo-sezione mb-3">Dove lo butteresti?</h2>
+            {% for opzione in opzioni %}
+                <label class="opzione">
+                    <input type="radio" name="contenitore" value="{{ opzione }}" required>
+                    {{ opzione }}
+                </label>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        <!-- Domande prese dal database -->
+        {% for domanda in domande %}
+        <section class="riquadro card-account mt-4 domanda">
+            <h2 class="titolo-sezione mb-3">{{ domanda.testo }}</h2>
+            {% for opzione in domanda.opzioni %}
+                <label class="opzione">
+                    <input type="radio" name="domanda_{{ domanda.id }}" value="{{ opzione }}" required>
+                    {{ opzione }}
+                </label>
+            {% endfor %}
+        </section>
+        {% endfor %}
+
+        <!-- "Avanti" passa alla domanda dopo; "Conferma" compare all'ultima e invia tutto -->
+        <button type="button" class="pulsante-verde mt-4" id="avanti" hidden>Avanti</button>
+        <button type="submit" class="pulsante-verde mt-4" id="conferma">Conferma</button>
+    </form>
+
+{% endblock %}
+
+{% block script %}
+    <script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+{% endblock %}

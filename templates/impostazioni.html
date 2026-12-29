@@ -88,4 +88,16 @@
       </a>
     </div>
   </section>
+
+  <section class="riquadro card-account mt-3">
+    <h2 class="titolo-sezione mb-2">Elimina account</h2>
+    <p class="testo-tenue small">Cancella per sempre il tuo account, con scansioni, foto, badge e punti. Non si può annullare.</p>
+    <form method="post" action="{{ url_for('account.elimina_account') }}">
+      <div class="mb-3">
+        <label class="form-label etichetta-campo" for="password_elimina">Scrivi la password per confermare</label>
+        <input class="form-control campo-account" id="password_elimina" type="password" name="password" required>
+      </div>
+      <button class="pulsante-pericolo colore-rosso" type="submit">Elimina il mio account</button>
+    </form>
+  </section>
 {% endblock %}

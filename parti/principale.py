@@ -1,11 +1,15 @@
 # Pagine principali: Home, Profilo, Foto
 from datetime import date
-from flask import Blueprint, render_template
+from flask import Blueprint, abort, current_app, flash, redirect, render_template, request, url_for
 from flask_login import current_user
 
-from regole_gioco import info_livello, TAPPE, BADGE
+from estensioni import db
+from models import Scansione
+from servizi.ai_service import ErroreRiconoscimento, riconosci_rifiuto
+from servizi.comuni import trova_contenitore
+from servizi.immagini import prepara_immagine, salva_foto
+from servizi.regole_gioco import info_livello, TAPPE, BADGE
 
-# Il Blueprint di questa parte: "principale" è il suo nome
 principale = Blueprint("principale", __name__)
 
 MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno",
@@ -41,10 +45,6 @@ def badge_per_template(utente):
     return [BADGE[b.codice_badge] for b in utente.badge if b.codice_badge in BADGE]
 
 
-def utente_corrente():
-    return current_user
-
-
 def missione_giornaliera(utente, oggi=None):
     """Calcola l'avanzamento della missione giornaliera dalle scansioni fatte nel giorno indicato."""
     if oggi is None:
@@ -56,7 +56,6 @@ def missione_giornaliera(utente, oggi=None):
         "obiettivo": OBIETTIVO_MISSIONE_GIORNALIERA,
     }
 
-# Colore della fiamma in base ai giorni di fila
 def colore_fiamma(giorni):
     if giorni >= 30:
         return "viola"
@@ -149,10 +148,9 @@ def prepara_mappa(tappe, tappa_attuale):
     return tappe_mappa, puntini
 
 
-# Pagina Home
 @principale.route("/")
 def home():
-    utente = utente_corrente()
+    utente = current_user
     utente_completo = completa_utente(utente_per_template(utente))
     tappe_mappa, puntini = prepara_mappa(TAPPE, utente_completo["tappa_attuale"])
     return render_template(
@@ -166,9 +164,13 @@ def home():
 
 @principale.route("/profilo")
 def profilo():
-    utente = utente_corrente()
+    utente = current_user
     utente_completo = completa_utente(utente_per_template(utente))
     percentuale_xp, xp_fatti, xp_livello, xp_mancanti = calcola_barra_xp(utente_completo)
+
+    # Ultime 5 scansioni
+    ultime_scansioni = (Scansione.query.filter_by(utente_id=utente.id)
+                        .order_by(Scansione.data.desc()).limit(5).all())
 
     return render_template(
         "profilo.html",
@@ -179,9 +181,80 @@ def profilo():
         xp_mancanti=xp_mancanti,
         colore_fiamma=colore_fiamma(utente_completo["giorni_di_fila"]),
         badge_ottenuti=badge_per_template(utente),
+        ultime_scansioni=ultime_scansioni,
     )
 
 
-@principale.route("/foto")
+@principale.route("/foto", methods=["GET", "POST"])
 def foto():
-    return render_template("foto.html", missione=missione_giornaliera(utente_corrente()))
+    if request.method == "POST":
+        return analizza_foto()
+    return render_template("foto.html", missione=missione_giornaliera(current_user))
+
+
+def analizza_foto():
+    """Riconosce l'oggetto nella foto inviata, salva la scansione e apre il quiz."""
+    # Il form ha due campi "foto" (Galleria e Scatta): uso quello compilato
+    file = None
+    for f in request.files.getlist("foto"):
+        if f.filename:
+            file = f
+    if file is None:
+        return torna_a_foto("Scegli o scatta una foto.")
+
+    try:
+        immagine = prepara_immagine(file.read())
+        risultato = riconosci_rifiuto(immagine, "image/jpeg")
+    except ValueError as errore:
+        return torna_a_foto(str(errore))
+    except ErroreRiconoscimento:
+        return torna_a_foto("Il riconoscimento non è disponibile. Riprova tra poco.")
+
+    if not risultato.e_un_rifiuto:
+        return torna_a_foto("Non vedo un oggetto da buttare. Prova con un'altra foto.")
+    if risultato.affidabilita == "bassa":
+        return torna_a_foto("Non riesco a capire bene l'oggetto. Prova con una foto più chiara.")
+    if risultato.categoria == "nessuna":
+        return torna_a_foto(f"Questo oggetto non è ancora supportato: {risultato.oggetto}.")
+
+    contenitore = trova_contenitore(current_user.comune, risultato.categoria)
+    if contenitore is None:
+        return torna_a_foto(f"Nel tuo comune manca la regola per questo oggetto: {risultato.oggetto}.")
+
+    # Salvo solo se è andato tutto bene
+    nome_foto = salva_foto(immagine, current_app.config["CARTELLA_FOTO"])
+    scansione = Scansione(
+        utente_id=current_user.id,
+        percorso_foto="uploads/" + nome_foto,
+        oggetto=risultato.oggetto,
+        materiale=risultato.materiale,
+        categoria=risultato.categoria,
+        bidone=contenitore,
+        spiegazione=risultato.consiglio,
+    )
+    db.session.add(scansione)
+    db.session.commit()
+
+    if risultato.affidabilita == "media":
+        flash("Non sono del tutto sicuro: controlla che l'oggetto sia giusto.", "info")
+    return redirect(url_for("gioco.quiz", id_scansione=scansione.id))
+
+
+def torna_a_foto(messaggio):
+    """Mostra un avviso e riporta alla pagina Foto."""
+    flash(messaggio, "warning")
+    return redirect(url_for("principale.foto"))
+
+
+@principale.route("/scansione/<int:id_scansione>")
+def risultato(id_scansione):
+    """Mostra una scansione salvata, solo al suo proprietario."""
+    scansione = db.session.get(Scansione, id_scansione)
+    if scansione is None or scansione.utente_id != current_user.id:
+        abort(404)
+    return render_template("risultato.html", scansione=scansione)
+
+
+@principale.app_errorhandler(413)
+def foto_troppo_grande(errore):
+    return torna_a_foto("La foto è troppo grande: il massimo è 10 MB.")

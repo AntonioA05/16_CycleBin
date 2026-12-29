@@ -1,11 +1,9 @@
-# Badge e giorni di fila.
-# Le prime due funzioni sono pure (niente database, niente pagine): si testano da sole.
-# aggiorna_progressi() è quella che il quiz chiama dopo aver aggiornato gli XP.
+# Badge e giorni di fila
 from datetime import date, timedelta
 
 from estensioni import db
 from models import BadgeOttenuto, RisultatoQuiz
-from regole_gioco import info_livello
+from servizi.regole_gioco import info_livello
 
 
 def badge_raggiunti(scansioni, giorni_di_fila, quiz_perfetti, xp):

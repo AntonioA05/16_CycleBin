@@ -65,7 +65,7 @@
                 Scatta
             </label>
 
-            <!-- Posto vuoto: in futuro "Ultima scansione" -->
+            <!-- Colonna vuota: tiene al centro il tasto Scatta -->
             <div></div>
 
             <!-- compare solo quando c'è una foto (classe con-foto) -->
@@ -74,7 +74,27 @@
         </form>
 
     </div>
-    <!-- NUOVO: fine zona foto -->
+
+    <!-- Schermata di attesa: il JS la mostra quando si preme Analizza -->
+    <div class="attesa" id="attesa" role="status">
+        <svg class="riciclo" viewBox="0 0 100 100" aria-hidden="true">
+            <!-- Le 3 linee: un solo triangolo tratteggiato, con i tratti che scorrono -->
+            <path class="linea" pathLength="300" d="M 58 25.8 L 82 67.2 Q 90 81 74 81 L 26 81 Q 10 81 18 67.2 L 42 25.8 Q 50 12 58 25.8 Z">
+                <animate attributeName="stroke-dashoffset" from="60" to="-240" dur="6s" repeatCount="indefinite"/>
+            </path>
+            <!-- Le 3 punte: seguono lo stesso triangolo, distanziate di 2 secondi -->
+            <polygon class="punta" points="-2,-12 17,0 -2,12">
+                <animateMotion dur="6s" begin="0s" repeatCount="indefinite" rotate="auto" path="M 58 25.8 L 82 67.2 Q 90 81 74 81 L 26 81 Q 10 81 18 67.2 L 42 25.8 Q 50 12 58 25.8 Z"/>
+            </polygon>
+            <polygon class="punta" points="-2,-12 17,0 -2,12">
+                <animateMotion dur="6s" begin="-2s" repeatCount="indefinite" rotate="auto" path="M 58 25.8 L 82 67.2 Q 90 81 74 81 L 26 81 Q 10 81 18 67.2 L 42 25.8 Q 50 12 58 25.8 Z"/>
+            </polygon>
+            <polygon class="punta" points="-2,-12 17,0 -2,12">
+                <animateMotion dur="6s" begin="-4s" repeatCount="indefinite" rotate="auto" path="M 58 25.8 L 82 67.2 Q 90 81 74 81 L 26 81 Q 10 81 18 67.2 L 42 25.8 Q 50 12 58 25.8 Z"/>
+            </polygon>
+        </svg>
+        <p>Sto analizzando...</p>
+    </div>
 
 {% endblock %}
 

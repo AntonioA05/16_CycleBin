@@ -1,8 +1,9 @@
-# CycleBin
+# CycleBin 
+Progetto del corso di Ingegneria del Software, Gruppo 16.
 
-CycleBin è un'app web che insegna la raccolta differenziata giocando. L'utente fotografa un oggetto, l'intelligenza artificiale (Gemini) dice in quale bidone va, poi un breve quiz mette alla prova quello che ha imparato. Si guadagnano XP, si sale di livello, si ottengono badge e si sbloccano le tappe di un percorso.
+CycleBin è un'app web che insegna la raccolta differenziata giocando. L'utente fotografa un oggetto, l'intelligenza artificiale (Gemini) riconosce di che rifiuto si tratta e l'app trova il bidone giusto nelle regole del suo comune; poi un breve quiz mette alla prova quello che ha imparato. Si guadagnano XP, si sale di livello, si ottengono badge e si sbloccano le tappe di un percorso.
 
-Progetto del corso di Ingegneria del Software, Gruppo 16. Le regole di raccolta sono pensate per **Bari** e **Gioia del Colle**.
+Le regole di raccolta sono pensate al momento per **Bari** e **Gioia del Colle**.
 
 ## Funzionalità
 
@@ -77,7 +78,7 @@ Dati di prova inseriti:
 | Utente di prova | `prova@cyclebin.it` | `prova1234` |
 | Amministratore | `admin@cyclebin.it` | `admin1234` |
 
-Sono password valide solo in locale. Vengono inseriti anche 3 scansioni e 3 badge per l'utente di prova e 24 domande.
+Sono password valide solo in locale. Vengono inseriti anche 3 scansioni e 3 badge per l'utente di prova e 34 domande.
 
 ## Avvio
 
@@ -129,12 +130,8 @@ Progetto_Software_Eng/
 ├── estensioni.py       db e login_manager, creati qui per evitare import circolari
 ├── models.py           le tabelle del database
 ├── comandi.py          il comando flask crea-db
-├── regole_gioco.py     livelli, tappe e catalogo dei badge
-├── progressi.py        badge e giorni di fila
-├── ai_service.py       l'unico punto in cui si parla con Gemini
-├── comuni.py           elenco dei comuni
-├── dati_finti.py       dati di esempio usati da crea-db
 ├── parti/              le route, divise per argomento (Blueprint)
+├── servizi/            la logica usata dalle route: Gemini, foto, regole dei comuni, quiz, livelli, badge
 ├── templates/          le pagine HTML
 ├── static/             CSS, immagini, JavaScript e foto caricate
 ├── instance/           il database (non va su Git)
@@ -145,16 +142,14 @@ Progetto_Software_Eng/
 
 ## Database
 
-Cinque tabelle: `Utente`, `Scansione`, `RisultatoQuiz`, `BadgeOttenuto` e `Domanda`. Livelli, tappe e catalogo dei badge non stanno nel database ma in `regole_gioco.py`: per ogni utente si salvano solo gli XP, da cui si ricavano livello e barra.
-
-Lo schema E-R è nel file `Database_CycleBin_ER.pdf`.
+Sei tabelle: `Utente`, `Scansione`, `RisultatoQuiz`, `BadgeOttenuto`, `Domanda` e `RegolaComune`. Livelli, tappe e catalogo dei badge non stanno nel database ma in `servizi/regole_gioco.py`: per ogni utente si salvano solo gli XP, da cui si ricavano livello e barra.
 
 ## Regole di sviluppo
 
 - Calcoli e controlli (punti, livelli, validazione) stanno in funzioni pure, mai dentro le route: così si testano facilmente.
-- L'IA è chiusa in una sola funzione, `riconosci_rifiuto()` in `ai_service.py`.
+- L'IA è chiusa in una sola funzione, `riconosci_rifiuto()` in `servizi/ai_service.py`.
 - Niente percorsi assoluti né segreti nel codice: chiavi in `.env`, database in `instance/`, foto in `static/uploads/`.
-- Si lavora su un branch personale e si porta il lavoro su `main` con una Pull Request, controllata da almeno un altro membro. Su `main` non si fa push diretto.
+- Si lavora su un branch personale e si porta il lavoro su `main` con una Pull Request
 - Prima di ogni push si lancia `pytest`.
 - Non vanno mai su Git: `.env`, `instance/`, `static/uploads/` (tranne `.gitkeep`) e `.venv/`.
 

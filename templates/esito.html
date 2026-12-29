@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block titolo %}Esito{% endblock %}
+
+{% block contenuto %}
+
+    <header class="intestazione">
+        <h1 class="titolo-pagina">{{ corrette }} su {{ righe | length }} giuste</h1>
+    </header>
+
+    <!-- Solo per le tappe: superata, da riprovare o ripasso -->
+    {% if messaggio %}
+        <p class="mt-2 mb-0 testo-tenue">{{ messaggio }}</p>
+    {% endif %}
+
+    <!-- XP guadagnati e badge appena vinti -->
+    <section class="riquadro card-account mt-4">
+        <div class="testata-card mb-0">
+            <span class="icona-sezione colore-giallo"><i class="bi bi-star"></i></span>
+            <h2 class="titolo-sezione">+{{ xp }} XP</h2>
+        </div>
+        {% for badge in nuovi_badge %}
+        <div class="testata-card mt-3 mb-0">
+            <span class="icona-sezione colore-{{ badge.colore }}"><i class="bi bi-{{ badge.icona }}"></i></span>
+            <div>
+                <div class="sottotitolo-card">Nuovo badge</div>
+                <h2 class="titolo-sezione">{{ badge.nome }}</h2>
+            </div>
+        </div>
+        {% endfor %}
+    </section>
+
+    <!-- Una card per domanda: verde se giusta, rossa se sbagliata -->
+    {% for riga in righe %}
+    <section class="riquadro card-account mt-3">
+        <div class="testata-card">
+            {% if riga.risposta == riga.giusta %}
+                <span class="icona-sezione colore-verde"><i class="bi bi-check-lg"></i></span>
+            {% else %}
+                <span class="icona-sezione colore-rosso"><i class="bi bi-x-lg"></i></span>
+            {% endif %}
+            <h2 class="titolo-sezione">{{ riga.testo }}</h2>
+        </div>
+        {% if riga.risposta != riga.giusta %}
+            <p class="mb-1 testo-tenue">La tua risposta: {{ riga.risposta or "nessuna" }}</p>
+        {% endif %}
+        <p class="mb-2"><strong>Risposta giusta: {{ riga.giusta }}</strong></p>
+        <p class="mb-0">{{ riga.spiegazione }}</p>
+    </section>
+    {% endfor %}
+
+    <a href="{{ url_for('principale.home') }}" class="pulsante-verde mt-4">Torna alla Home</a>
+
+{% endblock %}

@@ -33,6 +33,7 @@ def aggiungi_scansione(utente, data_scansione):
         percorso_foto="uploads/prova.jpg",
         oggetto="Bottiglia",
         materiale="Plastica",
+        categoria="plastica",
         bidone="Plastica",
         spiegazione="Va nella plastica.",
         data=data_scansione,
