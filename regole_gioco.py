@@ -29,11 +29,10 @@ TAPPE = [
     {"numero": 2, "nome": "Plastica", "invito": "Scopri dove va la plastica"},
     {"numero": 3, "nome": "Vetro",    "invito": "Scopri dove va il vetro"},
     {"numero": 4, "nome": "Organico", "invito": "Scopri dove va l'organico"},
-    {"numero": 5, "nome": "Riciclo",  "invito": "Metti alla prova tutto ciò che sai"},
-    {"numero": 6, "nome": "Carta",    "invito": "Scopri dove va la carta"},
-    {"numero": 7, "nome": "Plastica", "invito": "Scopri dove va la plastica"},
-    {"numero": 8, "nome": "Vetro",    "invito": "Scopri dove va il vetro"},
-    
+    {"numero": 5, "nome": "Casi speciali",   "invito": "Pile, farmaci ed elettronica"},
+    {"numero": 6, "nome": "Vero o falso",    "invito": "Ci casca quasi chiunque"},
+    {"numero": 7, "nome": "Trova l'intruso", "invito": "Uno solo è fuori posto"},
+    {"numero": 8, "nome": "Sfida finale",    "invito": "Metti alla prova tutto ciò che sai"},
 ]
 
 def info_livello(xp):

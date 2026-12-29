@@ -77,7 +77,7 @@ Dati di prova inseriti:
 | Utente di prova | `prova@cyclebin.it` | `prova1234` |
 | Amministratore | `admin@cyclebin.it` | `admin1234` |
 
-Sono password valide solo in locale. Vengono inseriti anche 3 scansioni e 3 badge per l'utente di prova e 24 domande.
+Sono password valide solo in locale. Vengono inseriti anche 3 scansioni e 3 badge per l'utente di prova e 34 domande.
 
 ## Avvio
 
