@@ -5,7 +5,7 @@ from flask_login import current_user
 from estensioni import db
 from models import Domanda, RegolaComune, RisultatoQuiz, Scansione
 from progressi import aggiorna_progressi
-from regole_gioco import BADGE
+from regole_gioco import BADGE, TAPPE
 from servizi.quiz import (calcola_xp, conta_corrette, crea_opzioni, domande_della_tappa,
                           mescola_opzioni, scegli_domande)
 
@@ -65,7 +65,9 @@ def tappa(numero):
         abort(404)  # tappa ancora bloccata o inesistente
 
     if request.method == "GET":
-        return render_template("quiz.html", domande=mescola_opzioni(domande))
+        # Le liste si contano da 0: la tappa 1 è in posizione 0
+        return render_template("quiz.html", titolo=TAPPE[numero - 1]["nome"],
+                               domande=mescola_opzioni(domande))
 
     righe = leggi_risposte(domande)
     if numero < current_user.tappa_attuale:
