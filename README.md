@@ -106,11 +106,8 @@ Progetto_Software_Eng/
 ├── estensioni.py       db e login_manager, creati qui per evitare import circolari
 ├── models.py           le tabelle del database
 ├── comandi.py          il comando flask crea-db
-├── regole_gioco.py     livelli, tappe e catalogo dei badge
-├── progressi.py        badge e giorni di fila
-├── dati_finti.py       dati di esempio usati da crea-db
 ├── parti/              le route, divise per argomento (Blueprint)
-├── servizi/            le funzioni usate dalle route: Gemini, foto, regole dei comuni, quiz
+├── servizi/            la logica usata dalle route: Gemini, foto, regole dei comuni, quiz, livelli, badge
 ├── templates/          le pagine HTML
 ├── static/             CSS, immagini, JavaScript e foto caricate
 ├── instance/           il database (non va su Git)
@@ -119,7 +116,7 @@ Progetto_Software_Eng/
 
 ## Database
 
-Sei tabelle: `Utente`, `Scansione`, `RisultatoQuiz`, `BadgeOttenuto`, `Domanda` e `RegolaComune`. Livelli, tappe e catalogo dei badge non stanno nel database ma in `regole_gioco.py`: per ogni utente si salvano solo gli XP, da cui si ricavano livello e barra.
+Sei tabelle: `Utente`, `Scansione`, `RisultatoQuiz`, `BadgeOttenuto`, `Domanda` e `RegolaComune`. Livelli, tappe e catalogo dei badge non stanno nel database ma in `servizi/regole_gioco.py`: per ogni utente si salvano solo gli XP, da cui si ricavano livello e barra.
 
 ## Regole di sviluppo
 

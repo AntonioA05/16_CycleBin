@@ -4,8 +4,8 @@ from flask_login import current_user
 
 from estensioni import db
 from models import Domanda, RegolaComune, RisultatoQuiz, Scansione
-from progressi import aggiorna_progressi
-from regole_gioco import BADGE, TAPPE
+from servizi.progressi import aggiorna_progressi
+from servizi.regole_gioco import BADGE, TAPPE
 from servizi.quiz import (calcola_xp, conta_corrette, crea_opzioni, domande_della_tappa,
                           mescola_opzioni, scegli_domande)
 
@@ -21,18 +21,18 @@ def quiz(id_scansione):
     if scansione is None or scansione.utente_id != current_user.id:
         abort(404)
 
-    # Un solo quiz per scansione: se è già stato fatto, niente altri XP
+    # Un solo quiz per scansione
     if RisultatoQuiz.query.filter_by(scansione_id=scansione.id).first():
         return redirect(url_for("principale.risultato", id_scansione=scansione.id))
 
     if request.method == "POST" and "domande_quiz" in session:
         return correggi_quiz(scansione)
 
-    # Le domande sono casuali: ne ricordo i numeri per correggere proprio queste
+    # Sono casuali: salvo gli id per correggere le stesse domande
     domande = scegli_domande(scansione.categoria, 2)
     session["domande_quiz"] = [d.id for d in domande]
 
-    # Risposte possibili per "Dove lo butteresti?": i contenitori del comune
+    # Opzioni per "Dove lo butteresti?"
     regole = RegolaComune.query.filter_by(comune=current_user.comune).all()
     opzioni = crea_opzioni(scansione.bidone, [r.contenitore for r in regole])
 
@@ -42,10 +42,8 @@ def quiz(id_scansione):
 
 def correggi_quiz(scansione):
     """Corregge le risposte inviate, salva il quiz e mostra l'esito."""
-    # Rileggo quali domande erano nella pagina
     domande = [db.session.get(Domanda, numero) for numero in session.pop("domande_quiz")]
 
-    # La prima domanda è quella sul contenitore, poi quelle del database
     righe = [{
         "testo": "Dove lo butteresti?",
         "risposta": request.form.get("contenitore"),
@@ -62,10 +60,9 @@ def tappa(numero):
     """Quiz di una tappa del percorso: domande fisse, decise da noi."""
     domande = domande_della_tappa(numero)
     if numero > current_user.tappa_attuale or not domande:
-        abort(404)  # tappa ancora bloccata o inesistente
+        abort(404)  # bloccata o inesistente
 
     if request.method == "GET":
-        # Le liste si contano da 0: la tappa 1 è in posizione 0
         return render_template("quiz.html", titolo=TAPPE[numero - 1]["nome"],
                                domande=mescola_opzioni(domande))
 
@@ -97,7 +94,7 @@ def salva_quiz(righe, scansione_id=None, numero_tappa=None):
 
     if numero_tappa is not None:
         if corrette >= GIUSTE_PER_SUPERARE:
-            current_user.tappa_attuale += 1  # sblocca la prossima
+            current_user.tappa_attuale += 1
             messaggio = "Tappa superata!"
         else:
             xp = 0

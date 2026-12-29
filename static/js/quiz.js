@@ -4,11 +4,11 @@ const contatore = document.getElementById("contatore");
 const avanzamento = document.getElementById("avanzamento");
 const tastoAvanti = document.getElementById("avanti");
 const tastoConferma = document.getElementById("conferma");
-let attuale = 0;                       // posizione della domanda visibile (si parte da 0)
+let attuale = 0;
 
 function mostraDomanda() {
   domande.forEach(function (domanda, i) {
-    domanda.hidden = i !== attuale;    // nasconde tutte tranne quella attuale
+    domanda.hidden = i !== attuale;
   });
 
   const ultima = attuale === domande.length - 1;
@@ -22,7 +22,7 @@ function mostraDomanda() {
 tastoAvanti.addEventListener("click", function () {
   const risposta = domande[attuale].querySelector("input");
   if (!risposta.reportValidity()) {
-    return;                            // nessuna opzione scelta: il browser lo segnala
+    return;  // nessuna opzione scelta
   }
   attuale = attuale + 1;
   mostraDomanda();

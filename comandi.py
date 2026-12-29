@@ -4,7 +4,6 @@ from werkzeug.security import generate_password_hash
 from estensioni import db
 from models import Utente, Scansione, BadgeOttenuto, Domanda, RegolaComune
 from servizi.dati_comuni import REGOLE_COMUNI
-from dati_finti import utente as utente_finto
 
 
 @click.command("crea-db")
@@ -13,23 +12,21 @@ def crea_db():
     db.drop_all()
     db.create_all()
 
-    # 1. Utente di prova (stessi dati di dati_finti.py)
+    # Utente di prova
     prova = Utente(
         email="prova@cyclebin.it",
         password_hash=generate_password_hash("prova1234"),
-        nome=utente_finto["nome"],
+        nome="Luca",
         comune="Bari",
-        avatar=utente_finto["avatar"],
-        xp=utente_finto["xp"],
-        giorni_di_fila=utente_finto["giorni_di_fila"],
-        tappa_attuale=utente_finto["tappa_attuale"],
-        # 92 corrette su 100: il Profilo mostra 92%
-        risposte_corrette=utente_finto["risposte_corrette"],
+        xp=1300,
+        giorni_di_fila=3,
+        tappa_attuale=3,
+        risposte_corrette=92,
         risposte_totali=100,
         is_admin=False,
     )
 
-    # 2. Utente admin
+    # Admin
     admin = Utente(
         email="admin@cyclebin.it",
         password_hash=generate_password_hash("admin1234"),
@@ -39,9 +36,9 @@ def crea_db():
     )
 
     db.session.add_all([prova, admin])
-    db.session.flush()  # assegna gli id senza chiudere ancora la transazione
+    db.session.flush()  # servono gli id
 
-    # 3. Scansioni di esempio per l'utente di prova
+    # Scansioni di esempio
     scansioni = [
         Scansione(
             utente_id=prova.id,
@@ -49,7 +46,7 @@ def crea_db():
             oggetto="Bottiglia d'acqua in PET",
             materiale="Plastica",
             categoria="plastica",
-            bidone="Plastica",
+            bidone="Plastica e metalli",
             spiegazione="Svuotala, schiacciala per il lungo e richiudi il tappo prima di buttarla nella plastica.",
         ),
         Scansione(
@@ -58,7 +55,7 @@ def crea_db():
             oggetto="Scatola di pasta in cartoncino",
             materiale="Carta",
             categoria="carta",
-            bidone="Carta e cartone",
+            bidone="Carta",
             spiegazione="Rimuovi eventuali finestrelle in plastica e appiattisci la scatola prima di gettarla nella carta.",
         ),
         Scansione(
@@ -73,7 +70,7 @@ def crea_db():
     ]
     db.session.add_all(scansioni)
 
-    # 4. Badge di esempio per l'utente di prova
+    # Badge di esempio
     badge = [
         BadgeOttenuto(utente_id=prova.id, codice_badge="primo_germoglio"),
         BadgeOttenuto(utente_id=prova.id, codice_badge="occhio_di_lince"),
@@ -81,10 +78,8 @@ def crea_db():
     ]
     db.session.add_all(badge)
 
-    # 5. Domande per i quiz: 3 per ognuna delle 8 tappe, più quelle generiche (tappa None).
-    # materiale usa i codici: carta, plastica, vetro, organico, metalli, raee,
-    # pile, farmaci, cartoni_bevande.
-    # Le stesse domande si usano anche dopo la foto (scelte per materiale).
+    # Domande: 3 per tappa, più quelle generiche (None) per il quiz dopo la foto.
+    # Il secondo valore è una categoria di ai_service.py
     righe = [
         (1, 'carta', 'Dove va la parte unta di un cartone della pizza?', ['Carta e cartone', 'Organico', 'Plastica', 'Indifferenziato'], 1,
          "La parte sporca di olio e cibo non si ricicla come carta: va nell'organico. La parte pulita va nella carta."),
@@ -134,7 +129,6 @@ def crea_db():
          'Il vetro da forno resiste a temperature molto alte: non si ricicla con il vetro degli imballaggi.'),
         (None, 'vetro', 'Quale di questi oggetti va nella raccolta del vetro?', ['Una lampadina', 'Un bicchiere di cristallo', 'Una bottiglia di birra', 'Uno specchio'], 2,
          'Solo bottiglie e vasetti vanno nel vetro: gli altri oggetti rovinano il riciclo.'),
-        # Tappa 5: casi speciali (pile e cellulare sono qui sopra)
         (5, 'farmaci', 'Dove si portano le medicine scadute?', ['Indifferenziato', 'Nel lavandino', 'Nel contenitore della farmacia', 'Plastica'], 2,
          "I farmaci inquinano l'acqua e il terreno: si consegnano negli appositi contenitori delle farmacie."),
         # Tappa 6: vero o falso
@@ -166,7 +160,7 @@ def crea_db():
     ]
     db.session.add_all(domande)
 
-    # 6. Regole dei comuni: una riga per ogni coppia comune + categoria
+    # Regole dei comuni
     for comune, regole in REGOLE_COMUNI.items():
         for categoria, contenitore in regole.items():
             db.session.add(RegolaComune(

@@ -7,13 +7,11 @@ from google import genai
 from google.genai import types
 from pydantic import BaseModel, Field
 
-# Il prompt sta in un file a parte, nella stessa cartella di questo
 FILE_ISTRUZIONI = Path(__file__).parent / "istruzioni_ia.txt"
 
 
 class Riconoscimento(BaseModel):
-    """La risposta dell'IA: sempre questi campi, sempre di questi tipi."""
-    # Literal = solo uno di questi valori; description = spiegazione che leggerà Gemini
+    """Forma obbligatoria della risposta di Gemini."""
     e_un_rifiuto: bool = Field(description="True se nella foto c'è un oggetto che si può buttare")
     oggetto: str = Field(description="Nome dell'oggetto, es. Bottiglia d'acqua")
     materiale: str = Field(description="Materiale principale, es. PET")
@@ -31,7 +29,7 @@ class ErroreRiconoscimento(Exception):
 
 def riconosci_rifiuto(foto, mime_type):
     """Dice cos'è l'oggetto nella foto. Solleva ErroreRiconoscimento se non riesce."""
-    # IA finta: risposta fissa, senza chiamare Gemini e senza spendere
+    # Risposta fissa, per test e sviluppo
     if current_app.config["USA_IA_FINTA"]:
         return Riconoscimento(
             e_un_rifiuto=True,
@@ -52,7 +50,7 @@ def chiama_gemini(foto, mime_type):
     try:
         client = genai.Client(
             api_key=current_app.config["GEMINI_API_KEY"],
-            http_options=types.HttpOptions(timeout=30000),  # millisecondi: al massimo 30 secondi
+            http_options=types.HttpOptions(timeout=30000),  # 30 secondi
         )
         risposta = client.models.generate_content(
             model=current_app.config["GEMINI_MODELLO"],
@@ -63,13 +61,12 @@ def chiama_gemini(foto, mime_type):
             config=types.GenerateContentConfig(
                 system_instruction=istruzioni,
                 response_mime_type="application/json",
-                response_schema=Riconoscimento,  # Gemini deve rispondere con questi campi
+                response_schema=Riconoscimento,
             ),
         )
-    except Exception as errore:  # rete assente, chiave sbagliata, credito finito...
+    except Exception as errore:  # rete, chiave, credito...
         raise ErroreRiconoscimento("Servizio non disponibile.") from errore
 
-    # parsed è la risposta già trasformata in Riconoscimento; None se non è valida
     if risposta.parsed is None:
         raise ErroreRiconoscimento("Risposta non valida.")
     return risposta.parsed

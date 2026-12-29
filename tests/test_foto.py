@@ -22,7 +22,6 @@ def fai_login(client, email):
 
 
 def crea_foto():
-    """Byte di una piccola foto JPEG, creata al volo."""
     buffer = io.BytesIO()
     Image.new("RGB", (50, 50), "green").save(buffer, "JPEG")
     return buffer.getvalue()
@@ -30,7 +29,7 @@ def crea_foto():
 
 def invia(client, dati):
     """Invia un file dalla pagina Foto e segue i redirect fino alla pagina finale."""
-    # Come nel browser: due campi "foto", e quello della galleria è vuoto
+    # Come nel browser: il campo della galleria è vuoto
     risposta = client.post(
         "/foto",
         data={"foto": [(io.BytesIO(b""), ""), (io.BytesIO(dati), "foto.jpg")]},
@@ -55,16 +54,13 @@ def collegato(app, client, tmp_path):
 def test_foto_riconosciuta_viene_salvata(collegato, tmp_path):
     pagina = invia(collegato, crea_foto())
 
-    # Dopo la foto si apre il quiz
     assert "Dove lo butteresti?" in pagina
 
-    # Nel database c'è la scansione, con i dati dell'IA e il contenitore del comune
     scansione = Scansione.query.one()
     assert scansione.utente.email == "mario@cyclebin.it"
     assert scansione.categoria == "plastica"
     assert scansione.bidone == "Plastica e metalli"
 
-    # Su disco c'è una sola foto, con il nome scritto nel database
     assert ["uploads/" + nome for nome in os.listdir(tmp_path)] == [scansione.percorso_foto]
 
 

@@ -6,15 +6,15 @@ const inputGalleria = document.getElementById("input-galleria");
 const inputScatta = document.getElementById("input-scatta");
 
 function mostraAnteprima(input, altroInput) {
-  const file = input.files[0];       // il file scelto (il primo e unico)
+  const file = input.files[0];
   if (!file) {
-    return;                          // l'utente ha annullato: non fare niente
+    return;  // annullato
   }
 
-  altroInput.value = "";             // svuota l'altro input: si invia una sola foto
+  altroInput.value = "";  // si invia una sola foto
 
-  anteprima.src = URL.createObjectURL(file);   // indirizzo temporaneo della foto
-  zona.classList.add("con-foto");              // il CSS fa il resto
+  anteprima.src = URL.createObjectURL(file);
+  zona.classList.add("con-foto");
 }
 
 inputGalleria.addEventListener("change", function () {
@@ -32,7 +32,7 @@ const tastoAnalizza = document.querySelector(".pulsante-analizza");
 
 form.addEventListener("submit", function () {
   attesa.classList.add("visibile");
-  tastoAnalizza.disabled = true;       // niente doppio invio
+  tastoAnalizza.disabled = true;  // niente doppio invio
 });
 
 // Se l'utente torna indietro con il browser, la pagina deve essere di nuovo usabile

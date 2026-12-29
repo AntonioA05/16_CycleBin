@@ -1,10 +1,6 @@
-# Regole del gioco: uguali per tutti gli utenti, le decidiamo noi.
-# NON vanno nel database: per ogni utente salviamo solo i suoi XP totali,
-# e da quelli ricaviamo livello, nome e barra.
-# Nomi e soglie sono PROVVISORI.e
+# Regole del gioco, uguali per tutti: nel database c'è solo ciò che cambia da utente a utente
 
-# xp_minimi = XP TOTALI che servono per essere a quel livello (non il costo del singolo livello).
-# La lista deve essere ordinata con xp_minimi crescenti.
+# xp_minimi = XP totali per raggiungere il livello, in ordine crescente
 LIVELLI = [
     {"numero": 1,  "nome": "Il Seme",                "xp_minimi": 0},
     {"numero": 2,  "nome": "Il Germoglio",           "xp_minimi": 50},
@@ -23,7 +19,6 @@ LIVELLI = [
     {"numero": 15, "nome": "La Leggenda Verde",      "xp_minimi": 2200},
 ]
 
-#Tappe del percorso, uguali per tutti gli utenti 
 TAPPE = [
     {"numero": 1, "nome": "Carta",    "invito": "Scopri dove va la carta"},
     {"numero": 2, "nome": "Plastica", "invito": "Scopri dove va la plastica"},
@@ -50,7 +45,7 @@ def info_livello(xp):
         prossimo = None
     return attuale, prossimo
 
-# Catalogo dei badge: la chiave è il codice salvato nel database (BadgeOttenuto.codice_badge)
+# La chiave è il codice salvato in BadgeOttenuto
 BADGE = {
     "primo_germoglio": {
         "nome": "Primo germoglio",

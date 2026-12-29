@@ -2,7 +2,7 @@ from datetime import date
 
 from estensioni import db
 from models import Utente, Scansione, RisultatoQuiz
-from progressi import badge_raggiunti, nuovi_giorni_di_fila, aggiorna_progressi
+from servizi.progressi import badge_raggiunti, nuovi_giorni_di_fila, aggiorna_progressi
 
 
 def test_badge_raggiunti_soglie():
