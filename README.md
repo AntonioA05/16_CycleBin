@@ -7,7 +7,7 @@ Le regole di raccolta sono pensate al momento per **Bari** e **Gioia del Colle**
 
 ## Funzionalità
 
-- **Account**: registrazione, accesso, uscita, impostazioni (nome, comune, password).
+- **Account**: registrazione, accesso, uscita, impostazioni (nome, comune, password) ed eliminazione dell'account.
 - **Riconoscimento da foto**: foto dalla fotocamera o dalla galleria, riconoscimento con Gemini, pagina con oggetto, materiale, bidone e spiegazione.
 - **Quiz dopo la foto**: 3 domande, 10 XP per ogni risposta giusta e 5 in più se sono tutte giuste.
 - **Tappe**: 8 tappe con 3 domande ciascuna. Con almeno 2 risposte giuste su 3 si sblocca la successiva.
@@ -89,6 +89,7 @@ flask run --debug --host=0.0.0.0 --port=5001
 Poi apri <http://localhost:5001>. Con `--host=0.0.0.0` l'app è raggiungibile anche dal telefono, se è collegato alla stessa rete Wi-Fi, all'indirizzo `http://<indirizzo-del-computer>:5001`.
 
 Per fermarla: **Ctrl+C**.
+
 ## Avvio con Docker
 
 In alternativa all'installazione manuale si può usare Docker: serve solo [Docker Desktop](https://www.docker.com/products/docker-desktop/), senza installare Python né le librerie.
@@ -114,6 +115,7 @@ Al primo avvio il database viene creato con i dati di prova. Agli avvii successi
 Per riportare il database ai dati di prova: ferma l'app, cancella il file `instance/cyclebin.db` e riavvia.
 
 Nel container l'app gira con il server di sviluppo di Flask: va bene per la demo e per la consegna, non per un uso in produzione.
+
 ## Test
 
 ```powershell
@@ -139,7 +141,7 @@ Progetto_Software_Eng/
 ├── Dockerfile          come si costruisce l'immagine Docker
 ├── docker-compose.yml  come si avvia l'app con Docker
 └── .dockerignore       file che Docker non deve copiare nell'immagine
-
+```
 ## Database
 
 Sei tabelle: `Utente`, `Scansione`, `RisultatoQuiz`, `BadgeOttenuto`, `Domanda` e `RegolaComune`. Livelli, tappe e catalogo dei badge non stanno nel database ma in `servizi/regole_gioco.py`: per ogni utente si salvano solo gli XP, da cui si ricavano livello e barra.
