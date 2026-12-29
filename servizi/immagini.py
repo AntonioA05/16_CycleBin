@@ -39,3 +39,10 @@ def salva_foto(dati, cartella):
         file.write(dati)
 
     return nome
+
+
+def elimina_foto(percorso_foto, cartella):
+    """Cancella una foto dal disco, se esiste."""
+    percorso = os.path.join(cartella, os.path.basename(percorso_foto))
+    if os.path.exists(percorso):
+        os.remove(percorso)

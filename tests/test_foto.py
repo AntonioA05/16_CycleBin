@@ -83,3 +83,15 @@ def test_il_quiz_da_xp_una_volta_sola(collegato):
         collegato.post(f"/quiz/{scansione.id}", data={"contenitore": "Plastica e metalli"})
 
     assert scansione.utente.xp == 15  # una sola domanda, giusta: 10 + 5
+
+
+def test_elimina_account_cancella_anche_scansioni_e_foto(collegato, tmp_path):
+    invia(collegato, crea_foto())
+
+    collegato.post("/elimina-account", data={"password": "sbagliata"})
+    assert Utente.query.count() == 1
+
+    collegato.post("/elimina-account", data={"password": "password123"})
+    assert Utente.query.count() == 0
+    assert Scansione.query.count() == 0
+    assert os.listdir(tmp_path) == []
