@@ -1,12 +1,13 @@
 import re
 from functools import wraps
-from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
+from flask import Blueprint, abort, current_app, flash, redirect, render_template, request, url_for
 from flask_login import current_user, login_user, logout_user
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from estensioni import db, login_manager
 from models import Utente
 from servizi.dati_comuni import REGOLE_COMUNI
+from servizi.immagini import elimina_foto
 from servizi.regole_gioco import info_livello
 
 account = Blueprint("account", __name__)
@@ -206,6 +207,25 @@ def impostazioni():
                 return redirect(url_for("account.impostazioni"))
 
     return render_template("impostazioni.html", nome=nome, comune=comune, comuni=COMUNI)
+
+
+@account.route("/elimina-account", methods=["POST"])
+def elimina_account():
+    if not check_password_hash(current_user.password_hash, request.form.get("password", "")):
+        flash("Password errata: l'account non è stato eliminato.", "danger")
+        return redirect(url_for("account.impostazioni"))
+
+    utente = db.session.get(Utente, current_user.id)
+    foto = [s.percorso_foto for s in utente.scansioni]
+
+    logout_user()
+    db.session.delete(utente)  # con lui spariscono scansioni, badge e quiz
+    db.session.commit()
+    for percorso in foto:
+        elimina_foto(percorso, current_app.config["CARTELLA_FOTO"])
+
+    flash("Il tuo account è stato eliminato.", "info")
+    return redirect(url_for("account.login"))
 
 
 @account.route("/admin")
