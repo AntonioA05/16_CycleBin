@@ -6,9 +6,9 @@ from servizi.quiz import calcola_xp, conta_corrette, crea_opzioni
 
 
 def test_calcola_xp():
-    assert calcola_xp(0, 3) == 0    # nessuna giusta
-    assert calcola_xp(2, 3) == 20   # 10 per risposta
-    assert calcola_xp(3, 3) == 35   # tutte giuste: 30 + 5 di premio
+    assert calcola_xp(0, 3) == 0
+    assert calcola_xp(2, 3) == 20
+    assert calcola_xp(3, 3) == 35   # 30 + 5 di premio
 
 
 def test_conta_corrette():
@@ -24,9 +24,9 @@ def test_crea_opzioni():
 
     opzioni = crea_opzioni("Vetro", contenitori)
 
-    # L'ordine è casuale: controllo solo quello che è sempre vero
+    # L'ordine è casuale
     assert len(opzioni) == 4
-    assert len(set(opzioni)) == 4   # nessun doppione
+    assert len(set(opzioni)) == 4
     assert "Vetro" in opzioni
 
 
@@ -39,10 +39,8 @@ def test_superare_una_tappa_sblocca_la_prossima(client):
     db.session.commit()
     client.post("/login", data={"email": "mario@cyclebin.it", "password": "password123"})
 
-    # La tappa 2 è ancora bloccata
     assert client.get("/tappa/2").status_code == 404
 
-    # Tutte sbagliate: resta alla 1. Tutte giuste: passa alla 2
     client.post("/tappa/1", data={f"domanda_{d.id}": "No" for d in domande})
     assert utente.tappa_attuale == 1
     client.post("/tappa/1", data={f"domanda_{d.id}": "Sì" for d in domande})

@@ -36,14 +36,7 @@
   --bs-body-color: var(--testo);
 }
 
-/* Colori delle categorie: ogni classe "cat-..." imposta le sue variabili */
-.cat-carta           { --cat: #4e80ee; --cat-scuro: #3662e3; }
-.cat-plastica        { --cat: #e1b53e; --cat-scuro: #c18d30; }
-.cat-vetro           { --cat: #4ca154; --cat-scuro: #3c7e44; }
-.cat-organico        { --cat: #a17b58; --cat-scuro: #765131; }
-.cat-indifferenziato { --cat: #677389; --cat-scuro: #4d5562; }
-
-/* Colori "liberi" (icone delle statistiche, badge): stesso trucco delle categorie */
+/* Colori delle icone (statistiche, badge): ogni classe "colore-..." imposta le sue variabili */
 .colore-verde   { --colore: #4ca154; --colore-chiaro: #e2fbe8; }
 .colore-giallo  { --colore: #e5a800; --colore-chiaro: #fff6d6; }
 .colore-arancio { --colore: #f08a24; --colore-chiaro: #fff0e0; }
@@ -528,7 +521,7 @@
 .cornice {
   position: relative;            /* gli elementi "absolute" dentro si posizionano rispetto a lei */
   aspect-ratio: 15 / 16;         /* proporzioni fisse: l'altezza segue la larghezza */
-  overflow: hidden;              /* niente esce dagli angoli arrotondati (servirà per l'anteprima) */
+  overflow: hidden;              /* niente esce dagli angoli arrotondati (anche l'anteprima della foto) */
   display: flex;
   justify-content: center;
   align-items: center;           /* icona al centro */

@@ -19,10 +19,8 @@ def create_app(config_test=None):
     db.init_app(app)
     login_manager.init_app(app)
 
-    # Registra i modelli in SQLAlchemy
     import models  # noqa: F401
 
-    # Registra le parti (Blueprint)
     from parti.principale import principale
     from parti.account import account
     from parti.gioco import gioco
@@ -31,7 +29,6 @@ def create_app(config_test=None):
     app.register_blueprint(account)
     app.register_blueprint(gioco)
     
-    # Registra i comandi da terminale
     from comandi import crea_db
     app.cli.add_command(crea_db)
 

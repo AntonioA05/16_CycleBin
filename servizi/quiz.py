@@ -18,7 +18,7 @@ def calcola_xp(corrette, totale):
 def conta_corrette(risposte, giuste):
     """Conta quante risposte dell'utente sono uguali a quelle giuste."""
     corrette = 0
-    for risposta, giusta in zip(risposte, giuste):  # zip accoppia le due liste
+    for risposta, giusta in zip(risposte, giuste):
         if risposta == giusta:
             corrette = corrette + 1
     return corrette
@@ -26,7 +26,7 @@ def conta_corrette(risposte, giuste):
 
 def crea_opzioni(giusta, contenitori):
     """Crea 4 opzioni in ordine casuale: quella giusta e 3 sbagliate."""
-    sbagliate = [c for c in set(contenitori) if c != giusta]  # set toglie i doppioni
+    sbagliate = [c for c in set(contenitori) if c != giusta]  # senza doppioni
     opzioni = random.sample(sbagliate, 3) + [giusta]
     random.shuffle(opzioni)
     return opzioni
@@ -43,7 +43,7 @@ def scegli_domande(categoria, quante):
 
 
 def domande_della_tappa(numero):
-    """Domande fisse di una tappa del percorso, decise da noi in comandi.py."""
+    """Domande fisse di una tappa."""
     return Domanda.query.filter_by(tappa=numero, attiva=True).all()
 
 

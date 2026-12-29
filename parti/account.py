@@ -6,16 +6,14 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 from estensioni import db, login_manager
 from models import Utente
+from servizi.dati_comuni import REGOLE_COMUNI
 from servizi.regole_gioco import info_livello
 
 account = Blueprint("account", __name__)
 
 EMAIL_REGEX = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 PAGINE_LIBERE = {"account.login", "account.registrazione", "static"}
-COMUNI = [
-    "Bari",
-    "Gioia del Colle",
-]
+COMUNI = list(REGOLE_COMUNI)  # i nomi dei comuni di cui abbiamo le regole
 login_manager.login_view = "account.login"
 login_manager.login_message = "Accedi per continuare."
 
