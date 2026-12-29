@@ -1,8 +1,9 @@
-# CycleBin
+# CycleBin 
+Progetto del corso di Ingegneria del Software, Gruppo 16.
 
 CycleBin è un'app web che insegna la raccolta differenziata giocando. L'utente fotografa un oggetto, l'intelligenza artificiale (Gemini) riconosce di che rifiuto si tratta e l'app trova il bidone giusto nelle regole del suo comune; poi un breve quiz mette alla prova quello che ha imparato. Si guadagnano XP, si sale di livello, si ottengono badge e si sbloccano le tappe di un percorso.
 
-Progetto del corso di Ingegneria del Software, Gruppo 16. Le regole di raccolta sono pensate per **Bari** e **Gioia del Colle**.
+Le regole di raccolta sono pensate al momento per **Bari** e **Gioia del Colle**.
 
 ## Funzionalità
 
@@ -125,7 +126,7 @@ Sei tabelle: `Utente`, `Scansione`, `RisultatoQuiz`, `BadgeOttenuto`, `Domanda` 
 - Calcoli e controlli (punti, livelli, validazione) stanno in funzioni pure, mai dentro le route: così si testano facilmente.
 - L'IA è chiusa in una sola funzione, `riconosci_rifiuto()` in `servizi/ai_service.py`.
 - Niente percorsi assoluti né segreti nel codice: chiavi in `.env`, database in `instance/`, foto in `static/uploads/`.
-- Si lavora su un branch personale e si porta il lavoro su `main` con una Pull Request, controllata da almeno un altro membro. Su `main` non si fa push diretto.
+- Si lavora su un branch personale e si porta il lavoro su `main` con una Pull Request
 - Prima di ogni push si lancia `pytest`.
 - Non vanno mai su Git: `.env`, `instance/`, `static/uploads/` (tranne `.gitkeep`) e `.venv/`.
 
