@@ -6,9 +6,11 @@ services:
     # I segreti non stanno nell'immagine: si leggono dal file .env
     env_file:
       - .env
+    # Senza, il container usa l'ora UTC e i giorni di fila cambiano all'una di notte
+    environment:
+      TZ: Europe/Rome
     # Database e foto restano sul computer, così non si perdono
     # quando il container viene fermato o ricreato
     volumes:
       - ./instance:/app/instance
       - ./static/uploads:/app/static/uploads
-    restart: unless-stopped
