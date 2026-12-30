@@ -5,7 +5,7 @@ from estensioni import db, login_manager
 
 def create_app(config_test=None):
     app = Flask(__name__)
-    app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "solo-sviluppo")
+    app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY") or "solo-sviluppo"
     app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///cyclebin.db"
     app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024  # foto max 10 MB
     app.config["CARTELLA_FOTO"] = os.path.join(app.static_folder, "uploads")

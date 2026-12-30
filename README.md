@@ -7,7 +7,7 @@ Le regole di raccolta sono pensate al momento per **Bari** e **Gioia del Colle**
 
 ## Funzionalità
 
-- **Account**: registrazione, accesso, uscita, impostazioni (nome, comune, password).
+- **Account**: registrazione, accesso, uscita, impostazioni (nome, comune, password) ed eliminazione dell'account.
 - **Riconoscimento da foto**: foto dalla fotocamera o dalla galleria, riconoscimento con Gemini, pagina con oggetto, materiale, bidone e spiegazione.
 - **Quiz dopo la foto**: 3 domande, 10 XP per ogni risposta giusta e 5 in più se sono tutte giuste.
 - **Tappe**: 8 tappe con 3 domande ciascuna. Con almeno 2 risposte giuste su 3 si sblocca la successiva.
@@ -90,6 +90,32 @@ Poi apri <http://localhost:5001>. Con `--host=0.0.0.0` l'app è raggiungibile an
 
 Per fermarla: **Ctrl+C**.
 
+## Avvio con Docker
+
+In alternativa all'installazione manuale si può usare Docker: serve solo [Docker Desktop](https://www.docker.com/products/docker-desktop/), senza installare Python né le librerie.
+
+1. Crea il file `.env` come descritto sopra (`Copy-Item .env.example .env`) e compila `SECRET_KEY`.
+2. Dalla cartella del progetto lancia:
+
+```powershell
+docker compose up --build
+```
+
+3. Apri <http://localhost:5001>.
+
+Al primo avvio il database viene creato con i dati di prova. Agli avvii successivi si riusa quello esistente, senza cancellarlo. Database e foto caricate restano nelle cartelle `instance/` e `static/uploads/` del computer, quindi non si perdono quando il container viene fermato o ricreato.
+
+| Comando | Cosa fa |
+|---|---|
+| `docker compose up --build` | Costruisce l'immagine e avvia l'app |
+| `docker compose up -d` | Avvia l'app in background |
+| `docker compose logs -f cyclebin` | Mostra i messaggi dell'app in tempo reale |
+| `docker compose down` | Ferma e rimuove il container (database e foto restano) |
+
+Per riportare il database ai dati di prova: ferma l'app, cancella il file `instance/cyclebin.db` e riavvia.
+
+Nel container l'app gira con il server di sviluppo di Flask: va bene per la demo e per la consegna, non per un uso in produzione.
+
 ## Test
 
 ```powershell
@@ -111,9 +137,11 @@ Progetto_Software_Eng/
 ├── templates/          le pagine HTML
 ├── static/             CSS, immagini, JavaScript e foto caricate
 ├── instance/           il database (non va su Git)
-└── tests/              i test automatici
+├── tests/              i test automatici
+├── Dockerfile          come si costruisce l'immagine Docker
+├── docker-compose.yml  come si avvia l'app con Docker
+└── .dockerignore       file che Docker non deve copiare nell'immagine
 ```
-
 ## Database
 
 Sei tabelle: `Utente`, `Scansione`, `RisultatoQuiz`, `BadgeOttenuto`, `Domanda` e `RegolaComune`. Livelli, tappe e catalogo dei badge non stanno nel database ma in `servizi/regole_gioco.py`: per ogni utente si salvano solo gli XP, da cui si ricavano livello e barra.
