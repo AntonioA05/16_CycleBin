@@ -16,6 +16,7 @@ MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno",
         "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"]
 
 OBIETTIVO_MISSIONE_GIORNALIERA = 3
+XP_MISSIONE = 20
 
 
 def percentuale_corrette(corrette, totali):
@@ -45,13 +46,22 @@ def badge_per_template(utente):
     return [BADGE[b.codice_badge] for b in utente.badge if b.codice_badge in BADGE]
 
 
+def conta_scansioni(utente, giorno):
+    """Quante scansioni ha fatto l'utente in quel giorno."""
+    return sum(1 for s in utente.scansioni if s.data.date() == giorno)
+
+
 def missione_giornaliera(utente, oggi=None):
     """Calcola l'avanzamento della missione giornaliera dalle scansioni fatte nel giorno indicato."""
     if oggi is None:
         oggi = date.today()
-    scansioni_oggi = sum(1 for s in utente.scansioni if s.data.date() == oggi)
+    scansioni_oggi = conta_scansioni(utente, oggi)
+    titolo = f"Scansiona {OBIETTIVO_MISSIONE_GIORNALIERA} oggetti"
+    if scansioni_oggi >= OBIETTIVO_MISSIONE_GIORNALIERA:
+        titolo = "Missione completata!"
+
     return {
-        "titolo": f"Scansiona {OBIETTIVO_MISSIONE_GIORNALIERA} oggetti",
+        "titolo": titolo,
         "fatti": min(scansioni_oggi, OBIETTIVO_MISSIONE_GIORNALIERA),
         "obiettivo": OBIETTIVO_MISSIONE_GIORNALIERA,
     }
@@ -234,6 +244,12 @@ def analizza_foto():
     )
     db.session.add(scansione)
     db.session.commit()
+
+    # == e non >=: il premio si prende una volta sola al giorno
+    if conta_scansioni(current_user, date.today()) == OBIETTIVO_MISSIONE_GIORNALIERA:
+        current_user.xp += XP_MISSIONE
+        db.session.commit()
+        flash(f"Missione completata: +{XP_MISSIONE} XP!", "success")
 
     if risultato.affidabilita == "media":
         flash("Non sono del tutto sicuro: controlla che l'oggetto sia giusto.", "info")
